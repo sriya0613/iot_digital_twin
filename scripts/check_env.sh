@@ -84,7 +84,7 @@ if have ovs-vsctl; then
     rec PASS ovs "bridge $BR" "exists"
     rec PASS ovs "datapath_id" "$(asroot ovs-vsctl get bridge "$BR" datapath_id 2>/dev/null | tr -d '"')"
     FM=$(asroot ovs-vsctl get bridge "$BR" fail_mode 2>/dev/null)
-    rec "$([ "$FM" = standalone ] && echo PASS || echo WARN)" ovs "fail_mode" "${FM:-unset} (standalone = fail-open; tested in EXP-12d)"
+    rec "$([ "$FM" = secure ] && echo PASS || echo WARN)" ovs "fail_mode" "${FM:-unset} (secure keeps the quarantine if Ryu stops; standalone drops it after ~12 s, E11 2026-11-26)"
     MIR=$(asroot ovs-vsctl --columns=name,select_all list mirror 2>/dev/null | tr -s ' ' | tr '\n' ' ')
     [ -n "$MIR" ] && rec PASS ovs "mirror" "$MIR" || rec FAIL ovs "mirror" "no mirror on $BR - monitors would see nothing"
     PORTS=$(asroot ovs-vsctl list-ports "$BR" 2>/dev/null | tr '\n' ' ')
