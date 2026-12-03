@@ -102,3 +102,12 @@ The validator FAILS on missing features, dead syscall/energy monitors, or malwar
 ## Known limitation
 
 `stream/run.py build` refits the min-max scaler on all raw files given, so scaling bounds include test sessions. This is stated in threats to validity.
+
+## Amendment 2026-12-03 (before S02 was recorded)
+
+Because of the project deadline, the "at most 2 sessions per day" rule is dropped for S02-S16 (and spares S17/S18).
+They are recorded consecutively with `scripts/auto_sessions.sh` (MAX_PER_DAY=99 MIN_GAP_H=0), overnight 3-4 Dec,
+on the same host as S01, with the host otherwise idle. Everything else is unchanged: each session starts from a
+twin restart (clean baseline disk) and a new record.sh run, the episode order is shuffled per session ID, and the
+pre-registered train/val/test split is kept. Limitation to report: test sessions were recorded within hours of
+training sessions on the same host, so host conditions are more alike than the original rule intended.
