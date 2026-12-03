@@ -45,3 +45,48 @@
 {"run_id": "20261019T175118-benign", "label": "benign", "attack_class": "", "start_epoch": 1792432278.77, "stop_epoch": 1792432283.93, "note": "sudo ip netns exec cli bash -c for i in $(seq 1 40); do curl -s http://192.168.0.1/ >/dev/null; sleep 3; done"}
 {"run_id": "20261019T175126-benign", "label": "benign", "attack_class": "", "start_epoch": 1792432286.721, "stop_epoch": 1792432466.837, "note": ""}
 {"run_id": "20261019T175446-benign", "label": "benign", "attack_class": "", "start_epoch": 1792432486.741, "stop_epoch": 1792432612.781, "note": "sudo ip netns exec cli bash -c for i in $(seq 1 40); do curl -s http://192.168.0.1/ >/dev/null; sleep 3; done"}
+{"run_id": "20261120T190419-benign", "label": "benign", "attack_class": "", "start_epoch": 1795201459.323, "stop_epoch": 1795201579.436, "note": "benign-idle v2 S00 pilot operator=sriya"}
+{"run_id": "20261120T190619-benign", "label": "benign", "attack_class": "", "start_epoch": 1795201579.899, "stop_epoch": 1795201715.057, "note": "benign-http S00 pilot operator=sriya"}
+{"run_id": "20261120T190835-benign", "label": "benign", "attack_class": "", "start_epoch": 1795201715.591, "stop_epoch": 1795201781.682, "note": "benign-ping S00 pilot operator=sriya"}
+{"run_id": "20261120T190942-benign", "label": "benign", "attack_class": "", "start_epoch": 1795201782.165, "stop_epoch": 1795201907.038, "note": "benign-burst v2 S00 pilot operator=sriya"}
+{"run_id": "20261120T191202-malware", "label": "malware", "attack_class": "beacon", "start_epoch": 1795201922.875, "stop_epoch": 1795202223.444, "note": "beacon-long v2 period=60s jitter=20% 300s S00 pilot operator=sriya"}
+{"run_id": "20261120T191703-benign", "label": "benign", "attack_class": "", "start_epoch": 1795202223.976, "stop_epoch": 1795202355.912, "note": "benign-http S00 pilot operator=sriya"}
+{"run_id": "20261120T191931-malware", "label": "malware", "attack_class": "beacon", "start_epoch": 1795202371.353, "stop_epoch": 1795202431.879, "note": "beacon 5s-period 60s S00 pilot operator=sriya"}
+{"run_id": "20261120T192032-benign", "label": "benign", "attack_class": "", "start_epoch": 1795202432.41, "stop_epoch": 1795202563.04, "note": "benign-http S00 pilot operator=sriya"}
+{"run_id": "20261120T192258-malware", "label": "malware", "attack_class": "scan", "start_epoch": 1795202578.575, "stop_epoch": 1795202648.666, "note": "scan slow-T2 top100 S00 pilot operator=sriya"}
+{"run_id": "20261120T192409-benign", "label": "benign", "attack_class": "", "start_epoch": 1795202649.016, "stop_epoch": 1795202780.255, "note": "benign-http S00 pilot operator=sriya"}
+{"run_id": "20261120T192635-malware", "label": "malware", "attack_class": "dos", "start_epoch": 1795202795.683, "stop_epoch": 1795202815.752, "note": "dos syn-flood 20s S00 pilot operator=sriya"}
+{"run_id": "20261203T121727-benign", "label": "benign", "attack_class": "", "start_epoch": 1796300247.362, "stop_epoch": 1796300367.656, "note": "benign-idle v2 P01 operator=<your name>"}
+{"run_id": "20261203T121928-benign", "label": "benign", "attack_class": "", "start_epoch": 1796300368.175, "stop_epoch": 1796300495.614, "note": "benign-http P01 operator=<your name>"}
+{"run_id": "20261203T122136-benign", "label": "benign", "attack_class": "", "start_epoch": 1796300496.116, "stop_epoch": 1796300559.552, "note": "benign-ping P01 operator=<your name>"}
+{"run_id": "20261203T122240-benign", "label": "benign", "attack_class": "", "start_epoch": 1796300560.11, "stop_epoch": 1796300692.146, "note": "benign-burst v2 P01 operator=<your name>"}
+{"run_id": "20261203T122507-malware", "label": "malware", "attack_class": "bruteforce", "start_epoch": 1796300707.684, "stop_epoch": 1796300843.443, "note": "bruteforce basic-auth P01 operator=<your name>"}
+{"run_id": "20261203T122723-benign", "label": "benign", "attack_class": "", "start_epoch": 1796300843.849, "stop_epoch": 1796300969.268, "note": "benign-http P01 operator=<your name>"}
+{"run_id": "20261203T122944-malware", "label": "malware", "attack_class": "beacon", "start_epoch": 1796300984.75, "stop_epoch": 1796301044.8, "note": "beacon 5s-period 60s P01 operator=<your name>"}
+{"run_id": "20261203T123045-benign", "label": "benign", "attack_class": "", "start_epoch": 1796301045.38, "stop_epoch": 1796301172.214, "note": "benign-http P01 operator=<your name>"}
+{"run_id": "20261203T123307-malware", "label": "malware", "attack_class": "scan", "start_epoch": 1796301187.747, "stop_epoch": 1796301249.748, "note": "scan slow-T2 top100 P01 operator=<your name>"}
+{"run_id": "20261203T123410-benign", "label": "benign", "attack_class": "", "start_epoch": 1796301250.267, "stop_epoch": 1796301376.71, "note": "benign-http P01 operator=<your name>"}
+{"run_id": "20261203T123632-malware", "label": "malware", "attack_class": "dos", "start_epoch": 1796301392.2, "stop_epoch": 1796301412.291, "note": "dos syn-flood 20s P01 operator=<your name>"}
+{"run_id": "20261203T123653-benign", "label": "benign", "attack_class": "", "start_epoch": 1796301413.667, "stop_epoch": 1796301540.643, "note": "benign-http P01 operator=<your name>"}
+{"run_id": "20261203T123916-malware", "label": "malware", "attack_class": "scan", "start_epoch": 1796301556.344, "stop_epoch": 1796301594.699, "note": "scan full-T4 P01 operator=<your name>"}
+{"run_id": "20261203T123955-benign", "label": "benign", "attack_class": "", "start_epoch": 1796301595.634, "stop_epoch": 1796301721.511, "note": "benign-http P01 operator=<your name>"}
+{"run_id": "20261203T124217-malware", "label": "malware", "attack_class": "beacon", "start_epoch": 1796301737.287, "stop_epoch": 1796302037.339, "note": "beacon-long v2 period=10s jitter=20% 300s P01 operator=<your name>"}
+{"run_id": "20261203T124717-benign", "label": "benign", "attack_class": "", "start_epoch": 1796302037.746, "stop_epoch": 1796302165.865, "note": "benign-http P01 operator=<your name>"}
+{"run_id": "20261203T124926-healing", "label": "healing", "attack_class": "", "start_epoch": 1796302166.259, "stop_epoch": 1796302388.009, "note": "heal P01 operator=<your name>"}
+{"run_id": "20261203T130238-benign", "label": "benign", "attack_class": "", "start_epoch": 1796302958.824, "stop_epoch": 1796303078.976, "note": "benign-idle v2 S01 operator=arshia"}
+{"run_id": "20261203T130439-benign", "label": "benign", "attack_class": "", "start_epoch": 1796303079.578, "stop_epoch": 1796303207.287, "note": "benign-http S01 operator=arshia"}
+{"run_id": "20261203T130647-benign", "label": "benign", "attack_class": "", "start_epoch": 1796303207.798, "stop_epoch": 1796303270.696, "note": "benign-ping S01 operator=arshia"}
+{"run_id": "20261203T130751-benign", "label": "benign", "attack_class": "", "start_epoch": 1796303271.253, "stop_epoch": 1796303412.666, "note": "benign-burst v2 S01 operator=arshia"}
+{"run_id": "20261203T131028-malware", "label": "malware", "attack_class": "beacon", "start_epoch": 1796303428.253, "stop_epoch": 1796303728.34, "note": "beacon-long v2 period=10s jitter=20% 300s S01 operator=arshia"}
+{"run_id": "20261203T131528-benign", "label": "benign", "attack_class": "", "start_epoch": 1796303728.922, "stop_epoch": 1796303855.573, "note": "benign-http S01 operator=arshia"}
+{"run_id": "20261203T131751-malware", "label": "malware", "attack_class": "beacon", "start_epoch": 1796303871.046, "stop_epoch": 1796303931.163, "note": "beacon 5s-period 60s S01 operator=arshia"}
+{"run_id": "20261203T131851-benign", "label": "benign", "attack_class": "", "start_epoch": 1796303931.617, "stop_epoch": 1796304059.846, "note": "benign-http S01 operator=arshia"}
+{"run_id": "20261203T132115-malware", "label": "malware", "attack_class": "scan", "start_epoch": 1796304075.401, "stop_epoch": 1796304138.114, "note": "scan slow-T2 top100 S01 operator=arshia"}
+{"run_id": "20261203T132218-benign", "label": "benign", "attack_class": "", "start_epoch": 1796304138.8, "stop_epoch": 1796304268.842, "note": "benign-http S01 operator=arshia"}
+{"run_id": "20261203T132444-malware", "label": "malware", "attack_class": "dos", "start_epoch": 1796304284.35, "stop_epoch": 1796304305.008, "note": "dos syn-flood 20s S01 operator=arshia"}
+{"run_id": "20261203T132505-benign", "label": "benign", "attack_class": "", "start_epoch": 1796304305.732, "stop_epoch": 1796304432.978, "note": "benign-http S01 operator=arshia"}
+{"run_id": "20261203T132728-malware", "label": "malware", "attack_class": "bruteforce", "start_epoch": 1796304448.671, "stop_epoch": 1796304598.105, "note": "bruteforce basic-auth S01 operator=arshia"}
+{"run_id": "20261203T132958-benign", "label": "benign", "attack_class": "", "start_epoch": 1796304598.63, "stop_epoch": 1796304723.763, "note": "benign-http S01 operator=arshia"}
+{"run_id": "20261203T133219-malware", "label": "malware", "attack_class": "scan", "start_epoch": 1796304739.403, "stop_epoch": 1796304780.509, "note": "scan full-T4 S01 operator=arshia"}
+{"run_id": "20261203T133301-benign", "label": "benign", "attack_class": "", "start_epoch": 1796304781.551, "stop_epoch": 1796304909.767, "note": "benign-http S01 operator=arshia"}
+{"run_id": "20261203T133510-healing", "label": "healing", "attack_class": "", "start_epoch": 1796304910.181, "stop_epoch": 1796305142.098, "note": "heal S01 operator=arshia"}
