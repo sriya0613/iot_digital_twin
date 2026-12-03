@@ -6,6 +6,8 @@
 #   sudo OPERATOR=arshia bash scripts/auto_sessions.sh S02-S16        # a range
 #   sudo OPERATOR=arshia bash scripts/auto_sessions.sh S02 S03        # or a list
 #   sudo OPERATOR=arshia NOW=1 bash scripts/auto_sessions.sh S02      # first session immediately
+#   CONTINUE=1: log a failed session and go on with the next (default: stop)
+#   MAX_PER_DAY / MIN_GAP_H override the spacing - any override is a protocol deviation and must be reported
 #
 # For every session it does exactly the manual steps:
 #   1. twin_net.sh down; NOWATCHDOG=1 twin_net.sh up; wait for ALL OK; wait 2 min for the web server
@@ -33,7 +35,7 @@ die() { log "STOPPED: $*"; chown -R "$USR:$USR" "$OUT" 2>/dev/null; exit 1; }
 trap 'tmux kill-session -t rec 2>/dev/null; rm -rf "$WORK"' EXIT
 
 # ---- session list: "S02-S16" or "S02 S03 ..."
-IDS=()
+IDS=(); FAILED=()
 for a in "$@"; do
   if [[ "$a" =~ ^S([0-9]{2})-S([0-9]{2})$ ]]; then
     for n in $(seq $((10#${BASH_REMATCH[1]})) $((10#${BASH_REMATCH[2]}))); do IDS+=("$(printf 'S%02d' "$n")"); done
@@ -109,9 +111,14 @@ run_one() {
   chown -R "$USR:$USR" "$OUT" data/sessions 2>/dev/null
   echo "$(date +%s) $id" >>"$STATEF"
 
-  [ "$status" = complete ] || die "$id: session status '$status' (not complete) - see $OUT/$id.protocol.log; use a spare ID for it"
-  [ -n "$counts" ] || die "$id: no windows found for the session - see $OUT/$id.record.log"
-  echo "$result" | grep -q PASS || die "$id: validation did not pass: $result"
+  local bad=""
+  [ "$status" = complete ] || bad="session status '$status' (not complete) - see $OUT/$id.protocol.log"
+  [ -z "$bad" ] && [ -z "$counts" ] && bad="no windows found - see $OUT/$id.record.log"
+  [ -z "$bad" ] && ! echo "$result" | grep -q PASS && bad="validation did not pass: $result"
+  if [ -n "$bad" ]; then
+    [ "${CONTINUE:-0}" = 1 ] || die "$id: $bad; use a spare ID for it"
+    log "$id: FAILED ($bad) - continuing (CONTINUE=1); replace it with a spare"; FAILED+=("$id"); return 0
+  fi
   log "$id: OK"
 }
 
@@ -121,4 +128,4 @@ for id in "${IDS[@]}"; do
   wait_for_slot
   run_one "$id"
 done
-log "all done: ${IDS[*]} - archives in $OUT"
+log "all done: ${IDS[*]} - archives in $OUT${FAILED[*]:+ | FAILED: ${FAILED[*]}}"
