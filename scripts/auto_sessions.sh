@@ -39,7 +39,7 @@ exec 9>/run/auto_sessions.lock
 flock -n 9 || { echo "auto_sessions.sh is already running (see $LOG) - not starting a second copy"; rm -rf "$WORK"; exit 1; }
 
 # ---- session list: "S02-S16" or "S02 S03 ..."
-IDS=(); FAILED=()
+IDS=(); FAILED=(); STARTED=0
 for a in "$@"; do
   if [[ "$a" =~ ^S([0-9]{2})-S([0-9]{2})$ ]]; then
     for n in $(seq $((10#${BASH_REMATCH[1]})) $((10#${BASH_REMATCH[2]}))); do IDS+=("$(printf 'S%02d' "$n")"); done
@@ -60,7 +60,7 @@ wait_for_slot() {
       next=$(date -d "tomorrow 00:05" +%s); why="$ended_today sessions already today"
     fi
     local gap_ok=$(( last_end + GAP_S ))
-    if [ "${NOW:-0}" != 1 ] || [ "$first" = 0 ]; then
+    if [ "${NOW:-0}" != 1 ] || [ "$STARTED" = 1 ]; then
       [ "$gap_ok" -gt "$next" ] && [ "$gap_ok" -gt "$now" ] && { next=$gap_ok; why="${why:+$why, }$((GAP_S/60)) min gap after the last session"; }
     fi
     [ "$next" -le "$now" ] && return 0
@@ -130,6 +130,7 @@ log "auto_sessions: ${IDS[*]} | operator=$OPERATOR | max $MAX_PER_DAY/day, >= $(
 sudo -v
 for id in "${IDS[@]}"; do
   wait_for_slot
+  STARTED=1
   run_one "$id"
 done
 log "all done: ${IDS[*]} - archives in $OUT${FAILED[*]:+ | FAILED: ${FAILED[*]}}"
