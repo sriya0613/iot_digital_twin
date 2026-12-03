@@ -32,7 +32,11 @@ WORK=$(mktemp -d)
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 die() { log "STOPPED: $*"; chown -R "$USR:$USR" "$OUT" 2>/dev/null; exit 1; }
-trap 'tmux kill-session -t rec 2>/dev/null; rm -rf "$WORK"' EXIT
+REC_OURS=0
+trap '[ "$REC_OURS" = 1 ] && tmux kill-session -t rec 2>/dev/null; rm -rf "$WORK"' EXIT
+# only one copy at a time (a second copy must never touch the first one's recorder)
+exec 9>/run/auto_sessions.lock
+flock -n 9 || { echo "auto_sessions.sh is already running (see $LOG) - not starting a second copy"; rm -rf "$WORK"; exit 1; }
 
 # ---- session list: "S02-S16" or "S02 S03 ..."
 IDS=(); FAILED=()
@@ -83,7 +87,7 @@ run_one() {
   log "$id: twin ALL OK; waiting 120 s for the web server"; sleep 120
 
   tmux kill-session -t rec 2>/dev/null
-  tmux new-session -d -s rec "cd '$ROOT' && IFACE=twin-mon ./record.sh 2>&1 | tee -a '$OUT/$id.record.log'"
+  REC_OURS=1; tmux new-session -d -s rec "cd '$ROOT' && IFACE=twin-mon ./record.sh 2>&1 | tee -a '$OUT/$id.record.log'"
   for _ in $(seq 1 30); do pgrep -af 'run.py record' | grep -q twin-mon && break; sleep 2; done
   pgrep -af 'run.py record' | grep -q twin-mon || die "$id: recorder did not start on twin-mon (see $OUT/$id.record.log)"
   log "$id: recorder running on twin-mon; running the protocol (~45 min)"
