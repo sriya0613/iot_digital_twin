@@ -26,7 +26,7 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 USR="${SUDO_USER:-vboxuser}"; UHOME=$(getent passwd "$USR" | cut -d: -f6)
 OPERATOR="${OPERATOR:?set OPERATOR=<your name>}"
-MAX_PER_DAY="${MAX_PER_DAY:-2}"; MIN_GAP_H="${MIN_GAP_H:-4}"
+MAX_PER_DAY="${MAX_PER_DAY:-2}"; MIN_GAP_H="${MIN_GAP_H:-4}"; GAP_S=$(( ${MIN_GAP_MIN:-$((MIN_GAP_H*60))} * 60 ))   # MIN_GAP_MIN overrides MIN_GAP_H
 OUT="$UHOME/session_backups"; mkdir -p "$OUT"; LOG="$OUT/auto.log"; STATEF="$OUT/.ended"   # "<epoch> <id>" per finished session
 WORK=$(mktemp -d)
 
@@ -55,9 +55,9 @@ wait_for_slot() {
     if [ "$ended_today" -ge "$MAX_PER_DAY" ]; then
       next=$(date -d "tomorrow 00:05" +%s); why="$ended_today sessions already today"
     fi
-    local gap_ok=$(( last_end + MIN_GAP_H * 3600 ))
+    local gap_ok=$(( last_end + GAP_S ))
     if [ "${NOW:-0}" != 1 ] || [ "$first" = 0 ]; then
-      [ "$gap_ok" -gt "$next" ] && [ "$gap_ok" -gt "$now" ] && { next=$gap_ok; why="${why:+$why, }${MIN_GAP_H} h gap after the last session"; }
+      [ "$gap_ok" -gt "$next" ] && [ "$gap_ok" -gt "$now" ] && { next=$gap_ok; why="${why:+$why, }$((GAP_S/60)) min gap after the last session"; }
     fi
     [ "$next" -le "$now" ] && return 0
     [ "$first" = 1 ] && log "waiting until $(date -d @"$next" '+%a %d %b %H:%M') ($why)"
@@ -122,7 +122,7 @@ run_one() {
   log "$id: OK"
 }
 
-log "auto_sessions: ${IDS[*]} | operator=$OPERATOR | max $MAX_PER_DAY/day, >= $MIN_GAP_H h apart | git $(git rev-parse --short HEAD)"
+log "auto_sessions: ${IDS[*]} | operator=$OPERATOR | max $MAX_PER_DAY/day, >= $((GAP_S/60)) min apart | git $(git rev-parse --short HEAD)"
 sudo -v
 for id in "${IDS[@]}"; do
   wait_for_slot
