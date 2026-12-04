@@ -14,6 +14,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DPID = 1
 FLOWS = []
+PORTS = [  # like /stats/portdesc on the twin (containment identifies the host by its twin-host port)
+    {"port_no": 1, "name": "tap1_0", "hw_addr": "fe:00:00:00:00:01"},
+    {"port_no": 2, "name": "twin-host", "hw_addr": "aa:bb:cc:00:00:02"},
+    {"port_no": 3, "name": "twin-mon", "hw_addr": "fe:00:00:00:00:03"},
+    {"port_no": 4, "name": "v-atk", "hw_addr": "fe:00:00:00:00:04"},
+    {"port_no": 5, "name": "v-cli", "hw_addr": "fe:00:00:00:00:05"},
+]
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -33,6 +40,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, [DPID])
         if self.path == "/stats/flow/%d" % DPID:
             return self._send(200, {str(DPID): FLOWS})
+        if self.path == "/stats/portdesc/%d" % DPID:
+            return self._send(200, {str(DPID): PORTS})
         self._send(404, {"error": self.path})
 
     def do_POST(self):

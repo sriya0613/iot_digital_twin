@@ -47,13 +47,13 @@ sys.stdout = quiet
 eng = new_engine("t1")
 results = [eng.handle(win(t, 99)) for t in (0, 5, 10, 15, 20, 25, 30)]   # restore at window 0 ends at 5 -> ignore until ~35 (+ restore time)
 results.append(eng.handle(win(40, 2)))                                   # after grace: observed normally
-results.append(eng.handle(win(45, 99)))                                  # new attack -> second restore
+results.append(eng.handle(win(45, 99)))                                  # high again before the heal is verified -> reinfection: held (IMP-08), no 2nd restore
 sys.stdout = real_stdout
 assert results[0] == "restored", results
 assert results[1:7] == ["ignored"] * 6, results
-assert results[7] == "observe" and results[8] == "restored", results
-assert restores() == 2, restores()
-print("ok  long attack -> 1 restore, 6 alerts ignored, next attack after grace -> restore again")
+assert results[7] == "observe" and results[8] == "reinfected_held", results
+assert restores() == 1, restores()
+print("ok  long attack -> 1 restore, 6 alerts ignored, high again after grace -> reinfection, held (IMP-08)")
 
 # 2. a failed restore escalates
 os.environ["FAKE_RESTORE_EXIT"] = "1"
@@ -69,8 +69,8 @@ print("ok  failed restore -> stored ok=False and escalated")
 # 3. third restore of one device within 10 minutes escalates
 sys.stdout = quiet
 eng = new_engine("t3")
-for t in (0, 100, 200):
-    eng.handle(win(t, 99))
+for t, risk in ((0, 99), (40, 2), (45, 1), (50, 3), (100, 99), (140, 2), (145, 1), (150, 3), (200, 99)):
+    eng.handle(win(t, risk))                  # each heal verified by 3 low windows, so no reinfection (IMP-08)
 sys.stdout = real_stdout
 assert [x[1] for x in eng.escalated] == ["3 heals within 10 min"], eng.escalated
 print("ok  3rd restore of the same device within 10 min -> escalated")

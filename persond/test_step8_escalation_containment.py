@@ -4,6 +4,7 @@ fake Ryu, health records, indicators. Run from the personD_handoff folder:
     python persond/test_step8_escalation_containment.py
 Uses tests/fake_restore.py, persond/fake_ryu.py and temporary databases - nothing real is touched."""
 import os
+os.environ.setdefault("HEAL_GRACE", "30")
 import sqlite3
 import sys
 import tempfile
@@ -46,7 +47,9 @@ def run(eng, *pairs):
 
 # 1. escalations are logged and keep their history after a clear
 eng = engine("e1")
-run(eng, (0, 99), (100, 99), (200, 99))
+# each heal is verified (3 low windows after grace) before the next attack, so the next high window is a new
+# attack, not a reinfection (IMP-08)
+run(eng, (0, 99), (40, 2), (45, 1), (50, 3), (100, 99), (140, 2), (145, 1), (150, 3), (200, 99))
 assert eng.db.rows("SELECT kind, reason, cleared_by FROM escalations") == [("hold", "3 heals within 10 min", None)]
 assert eng.db.clear(DEV, by="Tavishi")
 assert eng.db.rows("SELECT kind, cleared_by FROM escalations") == [("hold", "Tavishi")]
@@ -85,8 +88,8 @@ assert not fake_ryu.FLOWS, fake_ryu.FLOWS
 print("ok  Ryu: drop rules added, verified on the switch, removed after the heal")
 
 # 6. held device stays isolated (rules stay); a human clear lifts them on the next alert
-run(eng, (100, 99), (200, 99))
-assert eng.db.held_reason(DEV) and len(fake_ryu.FLOWS) == 5, len(fake_ryu.FLOWS)
+run(eng, (40, 99), (45, 99))     # high twice while verifying the heal -> reinfection -> isolate + hold (IMP-08)
+assert eng.db.held_reason(DEV) and len(fake_ryu.FLOWS) == 12, len(fake_ryu.FLOWS)   # IMP-01 quarantine: 12 rules
 eng.db.clear(DEV)
 run(eng, (300, 2))
 assert not fake_ryu.FLOWS, fake_ryu.FLOWS

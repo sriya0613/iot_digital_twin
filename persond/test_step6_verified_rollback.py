@@ -58,17 +58,19 @@ run(eng, (0, 99), (10, 99), (40, 2), (45, 1), (50, 3))      # 10 is inside grace
 assert verify_status(eng) == ["verified"], verify_status(eng)
 print("ok  heal + 3 low windows after grace -> verified")
 
-# 2. heal, one low window, then high again -> reinfected, and healed again
+# 2. heal, one low window, then high again -> reinfected, isolated and held for a human (IMP-08; was: healed again)
 eng = new_engine("t2")
 r = run(eng, (0, 99), (40, 2), (45, 99))
-assert verify_status(eng) == ["reinfected", "pending"], verify_status(eng)
-assert r[-1] == "restored", r
-print("ok  high risk after the heal -> reinfected, reset again")
+assert verify_status(eng) == ["reinfected"], verify_status(eng)
+assert r[-1] == "reinfected_held", r
+print("ok  high risk after the heal -> reinfected, held (IMP-08)")
 
 # 3. 3 heals within 10 min -> stop auto-reset, hold for a human; later alerts do not reset
 eng = new_engine("t3")
 before = restores()
-r = run(eng, (0, 99), (100, 99), (200, 99), (300, 99), (400, 99))
+r = run(eng, (0, 99), (40, 2), (45, 1), (50, 3), (100, 99), (140, 2), (145, 1), (150, 3),
+        (200, 99), (300, 99), (400, 99))     # heals verified in between, so no reinfection verdict (IMP-08)
+r = [x for i, x in enumerate(r) if i in (0, 4, 8, 9, 10)]
 assert r == ["restored", "restored", "restored_then_held", "held", "held"], r
 assert restores() - before == 3, restores() - before
 assert eng.db.held_reason("192.168.0.1") == "3 heals within 10 min"

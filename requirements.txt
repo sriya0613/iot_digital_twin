@@ -1,6 +1,18 @@
+# Python packages (IMP-16). Exact versions used on the twin VM: requirements.lock (scripts/freeze_env.sh).
+# detector / experiments
 numpy
+scipy
 scikit-learn
 joblib
 xgboost
-shap         # optional: falls back to XGBoost built-in TreeSHAP if missing
-matplotlib   # optional: only for the report figures
+shap            # optional: falls back to XGBoost built-in TreeSHAP if missing
+matplotlib      # optional: report figures only
+# capture (stream/run.py record)
+scapy
+# controller (Ryu 4.34 needs this eventlet)
+ryu==4.34
+eventlet==0.33.3
+# dashboard
+streamlit
+# tests
+pytest
