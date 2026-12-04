@@ -195,3 +195,22 @@ def test_restore_during_quarantine_keeps_host_access():
     assert not sw.forwards(ip(PORT["atk"], new_host_mac, DEV_MAC, HOST_IP, DEV_IP))   # spoofing the new MAC
     assert not sw.forwards(ip(PORT["atk"], ATK_MAC, DEV_MAC, "192.168.0.10", DEV_IP))
     assert not sw.forwards(ip(new_tap, DEV_MAC, ATK_MAC, DEV_IP, "192.168.0.10"))
+
+
+def test_second_device_from_config(tmp_path, monkeypatch):     # IMP-14: no code edits for a 2nd device
+    import json as _json
+    import containment as C
+    cfg = tmp_path / "devices.json"
+    cfg.write_text(_json.dumps({
+        DEV_IP: {"mac": DEV_MAC, "host_ip": HOST_IP, "meter_id": 7},
+        "192.168.0.50": {"mac": "00:11:22:33:44:55", "host_ip": "192.168.0.60", "meter_id": 8}}))
+    devs = C.load_devices(str(cfg))
+    monkeypatch.setattr(C, "DEVICES", devs)
+    monkeypatch.setattr(C, "DEVICE_MACS", {ip: d["mac"] for ip, d in devs.items()})
+    c, sw = make()
+    assert c.isolate("192.168.0.50")["verified"] is True
+    allow = [f for f in sw.flows if f["priority"] == 300 and f["match"].get("eth_type") == 0x0800]
+    assert {f["match"].get("ipv4_src") for f in allow} == {"192.168.0.60", "192.168.0.50"}
+    c.release("192.168.0.50")
+    assert c.rate_limit("192.168.0.50")["verified"] is True
+    assert all(a.get("meter_id") == 8 for f in sw.flows for a in f["actions"] if a["type"] == "METER")

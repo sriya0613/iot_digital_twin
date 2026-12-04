@@ -44,13 +44,37 @@ import time
 import urllib.error
 import urllib.request
 
-DEVICE_MACS = {"192.168.0.1": "00:de:fa:1a:01:00"}   # from person_a_network.md
-TWIN_HOST_IP = "192.168.0.2"                           # restore checks come from here: keep them allowed
+import os
+
+# ---- per-device configuration (IMP-14) ---------------------------------------------------------------
+# Built-in default = the DIR-868L twin. A second device/firmware is added in a JSON file instead of code:
+#   TWIN_DEVICES=persond/devices.json   {"192.168.0.1": {"mac": "...", "host_ip": "...", "meter_id": 7}, ...}
+# (default file persond/devices.json is used when it exists). host_ip = the twin host whose restore checks
+# must keep reaching the device while it is quarantined; meter_id = this device's own OVS meter.
+_DEFAULT_DEVICES = {"192.168.0.1": {"mac": "00:de:fa:1a:01:00", "host_ip": "192.168.0.2", "meter_id": 7}}
+
+
+def load_devices(path=None):
+    path = path or os.environ.get("TWIN_DEVICES") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "devices.json")
+    if not os.path.exists(path):
+        return {ip: dict(d) for ip, d in _DEFAULT_DEVICES.items()}
+    with open(path) as f:
+        devs = json.load(f)
+    for ip, d in devs.items():
+        for k in ("mac", "host_ip", "meter_id"):
+            if k not in d:
+                raise ValueError("%s: device %s has no '%s'" % (path, ip, k))
+    return devs
+
+
+DEVICES = load_devices()
+DEVICE_MACS = {ip: d["mac"] for ip, d in DEVICES.items()}             # kept for older callers
+TWIN_HOST_IP = DEVICES.get("192.168.0.1", next(iter(DEVICES.values())))["host_ip"]   # default device's host
 COOKIE_ISOLATE = 0xD0000001                            # our rules carry these cookies, so we only ever
 COOKIE_RATE = 0xD0000002                               # delete our own rules
 HOST_PORT_NAME = "twin-host"                           # OVS internal port of the twin host (stable)
 TWIN_PORT_PREFIX = "tap"                               # FirmAE's tap for the twin (recreated on heal)
-METER_ID = 7
+METER_ID = 7                                           # default device's meter (see DEVICES)
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # Ryu is local: never use a proxy
 RATE_KBPS = 1000
 
@@ -172,6 +196,7 @@ class Containment:
         """The (priority, match, actions) rules isolate() installs. Needs the switch's port list."""
         normal = [{"type": "OUTPUT", "port": "NORMAL"}]
         dev_mac = DEVICE_MACS.get(ip)
+        host_ip = DEVICES.get(ip, {}).get("host_ip", TWIN_HOST_IP)
         ports = self._ports()
         if HOST_PORT_NAME not in ports:
             raise RuntimeError("no %s port on the switch" % HOST_PORT_NAME)
@@ -185,12 +210,12 @@ class Containment:
         # from a twin restored while quarantined (engine loop check, 2026-11-26).
         rules += [
             (300, {"in_port": host_port, "eth_dst": dev_mac,
-                   "eth_type": 0x0800, "ipv4_src": TWIN_HOST_IP, "ipv4_dst": ip}, normal),
+                   "eth_type": 0x0800, "ipv4_src": host_ip, "ipv4_dst": ip}, normal),
             (300, {"eth_src": dev_mac,
-                   "eth_type": 0x0800, "ipv4_src": ip, "ipv4_dst": TWIN_HOST_IP}, normal),
+                   "eth_type": 0x0800, "ipv4_src": ip, "ipv4_dst": host_ip}, normal),
             (300, {"in_port": host_port, "eth_type": 0x0806,
-                   "arp_spa": TWIN_HOST_IP, "arp_tpa": ip}, normal),
-            (300, {"eth_src": dev_mac, "eth_type": 0x0806, "arp_spa": ip, "arp_tpa": TWIN_HOST_IP}, normal),
+                   "arp_spa": host_ip, "arp_tpa": ip}, normal),
+            (300, {"eth_src": dev_mac, "eth_type": 0x0806, "arp_spa": ip, "arp_tpa": host_ip}, normal),
             # any other ARP about the device (e.g. a broadcast who-has from the attacker) is dropped
             (250, {"eth_type": 0x0806, "arp_tpa": ip}, []),
             (250, {"eth_type": 0x0806, "arp_spa": ip}, []),
@@ -219,11 +244,13 @@ class Containment:
         return self._run("release", ip, fn)
 
     def rate_limit(self, ip):
+        meter = int(DEVICES.get(ip, {}).get("meter_id", METER_ID))            # one meter per device (IMP-14)
+
         def fn():
             self._call("POST", "/stats/meterentry/add",
-                       {"dpid": self._dpid(), "meter_id": METER_ID, "flags": "KBPS",
+                       {"dpid": self._dpid(), "meter_id": meter, "flags": "KBPS",
                         "bands": [{"type": "DROP", "rate": RATE_KBPS}]})
-            rules = [(150, m, [{"type": "METER", "meter_id": METER_ID}, {"type": "OUTPUT", "port": "NORMAL"}])
+            rules = [(150, m, [{"type": "METER", "meter_id": meter}, {"type": "OUTPUT", "port": "NORMAL"}])
                      for m in self._match_sets(ip)]
             for prio, match, actions in rules:
                 self._add(prio, match, actions, COOKIE_RATE)
