@@ -114,14 +114,26 @@ def main():
         print("[data] %-5s %5d windows  %s" % (n, len(ii), dict(Counter(cls[ii]))))
 
     # ---- deployable model, fitted on train
-    hm = HybridModel(feature_order=FEATURE_ORDER_V2).fit(X[tr], y[tr], cls[tr])
+    # MOD-01: deployable candidates = HybridModel with / without scan augmentation; threshold grid; pick by val MCC
+    grid = sorted(set(np.round(np.linspace(0.05, 0.95, 19), 2)) | {0.35})
+    cands = []
+    for aug in (True, False):
+        m = HybridModel(feature_order=FEATURE_ORDER_V2).fit(X[tr], y[tr], cls[tr], augment=aug)
+        sv = np.array([m.core.assess(x, explain=False)["threat_probability"] for x in X[va]])
+        t = max(grid, key=lambda t: (metrics(y[va], sv >= t)["mcc"], -abs(t - 0.5)))
+        mc = metrics(y[va], sv >= t)["mcc"]
+        rv = np.array([m.assess(x, explain=False)["risk_score"] for x in X[va]])
+        bv = cls[va] == "benign"
+        act_h = float((rv[bv] >= 30).sum()) / (bv.sum() * WIN_S / 3600.0)      # benign windows that trigger an action
+        print("[val] HybridModel augment=%s: t=0.35 MCC %.3f | best t=%.2f MCC %.3f | benign actions %.1f/h" % (
+            aug, metrics(y[va], sv >= 0.35)["mcc"], t, mc, act_h))
+        cands.append((mc, aug, t, m, act_h))
+    # rule (validation only): among candidates within 0.02 MCC of the best, fewest benign windows that would
+    # trigger a response (risk >= 30) per hour - the deployed system acts on risk, not on the label
+    best = max(c[0] for c in cands)
+    _, AUG, sel, hm, _ = min((c for c in cands if c[0] >= best - 0.02), key=lambda c: c[4])
+    print("[select] augment=%s threshold=%.2f" % (AUG, sel))
     score = lambda ii: np.array([hm.core.assess(x, explain=False)["threat_probability"] for x in X[ii]])
-    s_va = score(va)
-    grid = sorted(set(np.round(np.linspace(0.05, 0.95, 19), 2)) | {hm.core.cfg["t_malicious"]})
-    sel = max(grid, key=lambda t: (metrics(y[va], s_va >= t)["mcc"], -abs(t - 0.5)))
-    print("[val] HybridModel: default t=%.2f MCC %.3f | chosen t=%.2f MCC %.3f" % (
-        hm.core.cfg["t_malicious"], metrics(y[va], s_va >= hm.core.cfg["t_malicious"])["mcc"], sel,
-        metrics(y[va], s_va >= sel)["mcc"]))
 
     # ---- comparison detectors on val (fixed thresholds), for the paper table
     compare = {}
@@ -149,7 +161,17 @@ def main():
         m = cls[te] == c
         per_class[c] = {"windows": int(m.sum()), "recall": round(float((s_te[m] >= sel).mean()), 4)}
     res["recall_by_attack_class"] = per_class
-    print("[test] pooled", res["pooled"]); print("[test] per class recall", per_class)
+    risk_te = np.array([hm.assess(x, explain=False)["risk_score"] for x in X[te]], float)
+    bands = {}
+    for c in ["benign"] + sorted(set(cls[te]) - {"benign"}):
+        m = cls[te] == c
+        bands[c] = {"n": int(m.sum()), "ge30": round(float((risk_te[m] >= 30).mean()), 4),
+                    "gt50": round(float((risk_te[m] > 50).mean()), 4), "gt70": round(float((risk_te[m] > 70).mean()), 4)}
+    res["policy_bands"] = bands
+    nb = int((cls[te] == "benign").sum())
+    res["benign_rate_limit_per_hour"] = round(float((risk_te[cls[te] == "benign"] >= 30).sum()) / (nb * WIN_S / 3600.0), 1)
+    res["benign_heal_per_hour"] = round(float((risk_te[cls[te] == "benign"] > 70).sum()) / (nb * WIN_S / 3600.0), 2)
+    print("[test] pooled", res["pooled"]); print("[test] per class recall", per_class); print("[test] policy bands", bands)
 
     # ---- post-heal benign risk (train + val sessions): 'healing' windows + benign in the 5 min after them
     hv = np.where(np.isin(part, ["train", "val"]))[0]
@@ -193,10 +215,12 @@ def main():
     hm.core.cfg["t_malicious"] = float(sel)
     hm.save(a.out)
     json.dump(scaler, open(os.path.join(a.out, "scaler.json"), "w"), indent=1)
-    card = {"frozen_at_utc": __import__("datetime").datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+    card = {"frozen_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "dataset": os.path.basename(a.dataset), "split": parts, "substitutions": subs.get("substitutions", {}),
             "labels_used": "benign, malware (IMP-12)", "scaler": "train sessions only (IMP-13)",
-            "threshold_t_malicious": float(sel), "threshold_chosen_on": "val sessions, best MCC",
+            "threshold_t_malicious": float(sel), "scan_augmentation": bool(AUG),
+            "candidates_val": {("aug" if c[1] else "no_aug"): {"t": float(c[2]), "val_mcc": c[0], "val_benign_actions_per_h": round(c[4], 1)} for c in cands},
+            "selection_rule": "val only: within 0.02 of best val MCC, fewest benign risk>=30 windows per hour", "threshold_chosen_on": "val sessions, best MCC for the chosen candidate",
             "train_windows": int(len(tr)), "val_windows": int(len(va)), "test_windows": int(len(te)),
             "test": res, "post_heal_risk": ph, "comparison": compare,
             "note": "the frozen model is exactly the evaluated one (fitted on training sessions only)"}
@@ -216,6 +240,10 @@ def main():
         f.write("\nMean F1 over test sessions: %.3f\n\n## Recall by attack class (test)\n\n" % res["mean_f1_over_sessions"])
         for c, v in per_class.items():
             f.write("- %s: %.3f (%d windows)\n" % (c, v["recall"], v["windows"]))
+        f.write("\n## Policy bands on test windows (risk score)\n\n| class | n | r>=30 (act) | r>50 (strict) | r>70 (heal) |\n|---|---|---|---|---|\n")
+        for c, v in res["policy_bands"].items():
+            f.write("| %s | %d | %.1f%% | %.1f%% | %.1f%% |\n" % (c, v["n"], 100 * v["ge30"], 100 * v["gt50"], 100 * v["gt70"]))
+        f.write("\nBenign windows reaching r>=30: %.1f per hour; r>70: %.2f per hour.\n" % (res["benign_rate_limit_per_hour"], res["benign_heal_per_hour"]))
         if compare:
             f.write("\n## Comparison detectors (fixed thresholds, same split)\n\n| detector | val MCC | test MCC | test F1 | test FPR |\n|---|---|---|---|---|\n")
             for n, v in compare.items():

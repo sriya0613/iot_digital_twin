@@ -1,0 +1,443 @@
+{
+  "frozen_at_utc": "2026-12-04T11:03:03Z",
+  "dataset": "dataset_v4_sessions.jsonl",
+  "split": {
+    "train": [
+      "L20261016",
+      "L20261019",
+      "S01",
+      "S03",
+      "S05",
+      "S06",
+      "S08",
+      "S10",
+      "S11",
+      "S13",
+      "S15",
+      "S17"
+    ],
+    "val": [
+      "S04",
+      "S09",
+      "S18"
+    ],
+    "test": [
+      "S07",
+      "S12",
+      "S16"
+    ]
+  },
+  "substitutions": {
+    "S02": "S17",
+    "S14": "S18"
+  },
+  "labels_used": "benign, malware (IMP-12)",
+  "scaler": "train sessions only (IMP-13)",
+  "threshold_t_malicious": 0.15,
+  "scan_augmentation": true,
+  "candidates_val": {
+    "aug": {
+      "t": 0.15,
+      "val_mcc": 0.5004,
+      "val_benign_actions_per_h": 21.5
+    },
+    "no_aug": {
+      "t": 0.25,
+      "val_mcc": 0.5112,
+      "val_benign_actions_per_h": 273.1
+    }
+  },
+  "selection_rule": "val only: within 0.02 of best val MCC, fewest benign risk>=30 windows per hour",
+  "threshold_chosen_on": "val sessions, best MCC for the chosen candidate",
+  "train_windows": 3922,
+  "val_windows": 1031,
+  "test_windows": 1014,
+  "test": {
+    "pooled": {
+      "tp": 224,
+      "fp": 142,
+      "fn": 91,
+      "tn": 557,
+      "precision": 0.612,
+      "recall": 0.7111,
+      "f1": 0.6579,
+      "fpr": 0.2031,
+      "mcc": 0.4894,
+      "false_alarms_per_hour": 146.27
+    },
+    "per_session": {
+      "S07": {
+        "tp": 65,
+        "fp": 42,
+        "fn": 41,
+        "tn": 191,
+        "precision": 0.6075,
+        "recall": 0.6132,
+        "f1": 0.6103,
+        "fpr": 0.1803,
+        "mcc": 0.4318,
+        "false_alarms_per_hour": 129.79
+      },
+      "S12": {
+        "tp": 87,
+        "fp": 44,
+        "fn": 19,
+        "tn": 191,
+        "precision": 0.6641,
+        "recall": 0.8208,
+        "f1": 0.7342,
+        "fpr": 0.1872,
+        "mcc": 0.6028,
+        "false_alarms_per_hour": 134.81
+      },
+      "S16": {
+        "tp": 72,
+        "fp": 56,
+        "fn": 31,
+        "tn": 175,
+        "precision": 0.5625,
+        "recall": 0.699,
+        "f1": 0.6234,
+        "fpr": 0.2424,
+        "mcc": 0.4337,
+        "false_alarms_per_hour": 174.55
+      }
+    },
+    "mean_f1_over_sessions": 0.656,
+    "recall_by_attack_class": {
+      "beacon": {
+        "windows": 221,
+        "recall": 0.5882
+      },
+      "bruteforce": {
+        "windows": 32,
+        "recall": 1.0
+      },
+      "dos": {
+        "windows": 13,
+        "recall": 1.0
+      },
+      "scan": {
+        "windows": 49,
+        "recall": 1.0
+      }
+    },
+    "policy_bands": {
+      "benign": {
+        "n": 699,
+        "ge30": 0.0343,
+        "gt50": 0.0014,
+        "gt70": 0.0014
+      },
+      "beacon": {
+        "n": 221,
+        "ge30": 0.0995,
+        "gt50": 0.0045,
+        "gt70": 0.0
+      },
+      "bruteforce": {
+        "n": 32,
+        "ge30": 1.0,
+        "gt50": 1.0,
+        "gt70": 1.0
+      },
+      "dos": {
+        "n": 13,
+        "ge30": 1.0,
+        "gt50": 1.0,
+        "gt70": 1.0
+      },
+      "scan": {
+        "n": 49,
+        "ge30": 0.7755,
+        "gt50": 0.6735,
+        "gt70": 0.551
+      }
+    },
+    "benign_rate_limit_per_hour": 24.7,
+    "benign_heal_per_hour": 1.03
+  },
+  "post_heal_risk": {
+    "healing": {
+      "windows": 703,
+      "max": 81.0,
+      "p99": 81.0,
+      "p95": 80.0,
+      "median": 30.0,
+      "share_ge_50": 0.2731,
+      "share_ge_80": 0.0853
+    },
+    "post_grace": {
+      "windows": 192,
+      "max": 42.0,
+      "p99": 41.0,
+      "p95": 38.0,
+      "median": 20.0,
+      "share_ge_50": 0.0,
+      "share_ge_80": 0.0
+    }
+  },
+  "comparison": {
+    "paper: fused XGB+SGD (aug)": {
+      "val": {
+        "tp": 104,
+        "fp": 11,
+        "fn": 223,
+        "tn": 693,
+        "precision": 0.9043,
+        "recall": 0.318,
+        "f1": 0.4706,
+        "fpr": 0.0156,
+        "mcc": 0.4471,
+        "false_alarms_per_hour": 11.25
+      },
+      "test": {
+        "tp": 97,
+        "fp": 17,
+        "fn": 218,
+        "tn": 682,
+        "precision": 0.8509,
+        "recall": 0.3079,
+        "f1": 0.4522,
+        "fpr": 0.0243,
+        "mcc": 0.4155,
+        "false_alarms_per_hour": 17.51
+      }
+    },
+    "fused XGB+SGD (no aug)": {
+      "val": {
+        "tp": 312,
+        "fp": 292,
+        "fn": 15,
+        "tn": 412,
+        "precision": 0.5166,
+        "recall": 0.9541,
+        "f1": 0.6702,
+        "fpr": 0.4148,
+        "mcc": 0.5096,
+        "false_alarms_per_hour": 298.64
+      },
+      "test": {
+        "tp": 299,
+        "fp": 289,
+        "fn": 16,
+        "tn": 410,
+        "precision": 0.5085,
+        "recall": 0.9492,
+        "f1": 0.6622,
+        "fpr": 0.4134,
+        "mcc": 0.5023,
+        "false_alarms_per_hour": 297.68
+      }
+    },
+    "XGBoost only (aug)": {
+      "val": {
+        "tp": 92,
+        "fp": 0,
+        "fn": 235,
+        "tn": 704,
+        "precision": 1.0,
+        "recall": 0.2813,
+        "f1": 0.4391,
+        "fpr": 0.0,
+        "mcc": 0.4593,
+        "false_alarms_per_hour": 0.0
+      },
+      "test": {
+        "tp": 84,
+        "fp": 5,
+        "fn": 231,
+        "tn": 694,
+        "precision": 0.9438,
+        "recall": 0.2667,
+        "f1": 0.4158,
+        "fpr": 0.0072,
+        "mcc": 0.4244,
+        "false_alarms_per_hour": 5.15
+      }
+    },
+    "SGD only (aug)": {
+      "val": {
+        "tp": 91,
+        "fp": 6,
+        "fn": 236,
+        "tn": 698,
+        "precision": 0.9381,
+        "recall": 0.2783,
+        "f1": 0.4292,
+        "fpr": 0.0085,
+        "mcc": 0.43,
+        "false_alarms_per_hour": 6.14
+      },
+      "test": {
+        "tp": 84,
+        "fp": 14,
+        "fn": 231,
+        "tn": 685,
+        "precision": 0.8571,
+        "recall": 0.2667,
+        "f1": 0.4068,
+        "fpr": 0.02,
+        "mcc": 0.3863,
+        "false_alarms_per_hour": 14.42
+      }
+    },
+    "Random forest": {
+      "val": {
+        "tp": 225,
+        "fp": 141,
+        "fn": 102,
+        "tn": 563,
+        "precision": 0.6148,
+        "recall": 0.6881,
+        "f1": 0.6494,
+        "fpr": 0.2003,
+        "mcc": 0.4744,
+        "false_alarms_per_hour": 144.2
+      },
+      "test": {
+        "tp": 219,
+        "fp": 133,
+        "fn": 96,
+        "tn": 566,
+        "precision": 0.6222,
+        "recall": 0.6952,
+        "f1": 0.6567,
+        "fpr": 0.1903,
+        "mcc": 0.4909,
+        "false_alarms_per_hour": 137.0
+      }
+    },
+    "Random forest (aug)": {
+      "val": {
+        "tp": 158,
+        "fp": 58,
+        "fn": 169,
+        "tn": 646,
+        "precision": 0.7315,
+        "recall": 0.4832,
+        "f1": 0.582,
+        "fpr": 0.0824,
+        "mcc": 0.4583,
+        "false_alarms_per_hour": 59.32
+      },
+      "test": {
+        "tp": 144,
+        "fp": 42,
+        "fn": 171,
+        "tn": 657,
+        "precision": 0.7742,
+        "recall": 0.4571,
+        "f1": 0.5749,
+        "fpr": 0.0601,
+        "mcc": 0.4748,
+        "false_alarms_per_hour": 43.26
+      }
+    },
+    "Logistic regression": {
+      "val": {
+        "tp": 233,
+        "fp": 144,
+        "fn": 94,
+        "tn": 560,
+        "precision": 0.618,
+        "recall": 0.7125,
+        "f1": 0.6619,
+        "fpr": 0.2045,
+        "mcc": 0.4909,
+        "false_alarms_per_hour": 147.27
+      },
+      "test": {
+        "tp": 222,
+        "fp": 138,
+        "fn": 93,
+        "tn": 561,
+        "precision": 0.6167,
+        "recall": 0.7048,
+        "f1": 0.6578,
+        "fpr": 0.1974,
+        "mcc": 0.4906,
+        "false_alarms_per_hour": 142.15
+      }
+    },
+    "One-rule threshold": {
+      "val": {
+        "tp": 269,
+        "fp": 281,
+        "fn": 58,
+        "tn": 423,
+        "precision": 0.4891,
+        "recall": 0.8226,
+        "f1": 0.6135,
+        "fpr": 0.3991,
+        "mcc": 0.395,
+        "false_alarms_per_hour": 287.39
+      },
+      "test": {
+        "tp": 264,
+        "fp": 285,
+        "fn": 51,
+        "tn": 414,
+        "precision": 0.4809,
+        "recall": 0.8381,
+        "f1": 0.6111,
+        "fpr": 0.4077,
+        "mcc": 0.3997,
+        "false_alarms_per_hour": 293.56
+      }
+    },
+    "Autoencoder (benign-only)": {
+      "val": {
+        "tp": 80,
+        "fp": 9,
+        "fn": 247,
+        "tn": 695,
+        "precision": 0.8989,
+        "recall": 0.2446,
+        "f1": 0.3846,
+        "fpr": 0.0128,
+        "mcc": 0.3842,
+        "false_alarms_per_hour": 9.2
+      },
+      "test": {
+        "tp": 69,
+        "fp": 5,
+        "fn": 246,
+        "tn": 694,
+        "precision": 0.9324,
+        "recall": 0.219,
+        "f1": 0.3548,
+        "fpr": 0.0072,
+        "mcc": 0.377,
+        "false_alarms_per_hour": 5.15
+      }
+    },
+    "Isolation forest (benign-only)": {
+      "val": {
+        "tp": 61,
+        "fp": 9,
+        "fn": 266,
+        "tn": 695,
+        "precision": 0.8714,
+        "recall": 0.1865,
+        "f1": 0.3073,
+        "fpr": 0.0128,
+        "mcc": 0.3214,
+        "false_alarms_per_hour": 9.2
+      },
+      "test": {
+        "tp": 52,
+        "fp": 7,
+        "fn": 263,
+        "tn": 692,
+        "precision": 0.8814,
+        "recall": 0.1651,
+        "f1": 0.2781,
+        "fpr": 0.01,
+        "mcc": 0.3065,
+        "false_alarms_per_hour": 7.21
+      }
+    }
+  },
+  "note": "the frozen model is exactly the evaluated one (fitted on training sessions only)"
+}
