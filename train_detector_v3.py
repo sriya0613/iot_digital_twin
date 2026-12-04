@@ -20,7 +20,9 @@ import numpy as np
 from common import FEATURE_ORDER_V2, monitor_of
 from threat_model_v3 import HybridModel, ATTACK_CLASSES, HAVE_RIVER
 
-NORMAL = {"benign", "unlabeled", "healing"}   # healing/unlabeled windows are treated as normal
+# IMP-12: only windows labelled benign or malware are used. "unlabeled" (between episodes, unknown state) and
+# "healing" (restore/boot, not normal operation) were previously counted as benign; they are now dropped.
+SUPERVISED = {"benign", "malware"}
 
 
 def load(path):
@@ -30,9 +32,11 @@ def load(path):
         if not line:
             continue
         r = json.loads(line)
+        c = r.get("attack_class") or ""
+        if r.get("label") not in SUPERVISED and c not in ATTACK_CLASSES:
+            continue
         f = r["features"]
         X.append([f[k] for k in FEATURE_ORDER_V2])
-        c = r.get("attack_class") or ""
         is_atk = (r.get("label") == "malware") or (c in ATTACK_CLASSES)
         ybin.append(1 if is_atk else 0)
         cls.append(c if is_atk else "benign")
