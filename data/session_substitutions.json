@@ -1,0 +1,8 @@
+{
+  "_note": "Spare substitutions under data/session_split.json's rule (a failed session's role goes to the next spare, same part). The split file itself is not edited.",
+  "substitutions": {"S02": "S17", "S14": "S18"},
+  "reasons": {
+    "S02": "aborted 2026-12-03 20:01: recorder stopped by a second copy of scripts/auto_sessions.sh (script bug, fixed in 3762ee3); 14 benign windows only",
+    "S14": "VM froze 2026-12-04 ~11:25 mid-session (host out of memory); session file left as 'running', not used"
+  }
+}
