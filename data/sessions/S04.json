@@ -1,0 +1,53 @@
+{
+  "session_id": "S04",
+  "protocol_version": "2.0",
+  "tag": "operator=arshia",
+  "operator": "arshia",
+  "episode_order": [
+    "beacon-long",
+    "beacon",
+    "scan-slow",
+    "dos",
+    "bruteforce",
+    "scan"
+  ],
+  "capture_iface": "twin-mon",
+  "start_epoch": 1796313686.094,
+  "stop_epoch": 1796315731.913,
+  "status": "complete",
+  "model_sha256_16": "0a4d261e56e7647a",
+  "beacon_long_period_s": 10,
+  "host_at_start": {
+    "loadavg": [
+      0.21,
+      0.24,
+      0.21
+    ],
+    "uptime_s": 16019,
+    "cpus": 4,
+    "qemu_pid": 38085,
+    "qemu_uptime_s": 191
+  },
+  "tools": {
+    "nmap": "Nmap version 7.80 ( https://nmap.org )",
+    "hping3": "hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)",
+    "ovs": "ovs-vsctl (Open vSwitch) 2.17.12",
+    "curl": "curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.9.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.18",
+    "python": "3.10.12"
+  },
+  "git": {
+    "commit": "77ce0cd1592fa85de55c22777ce5b992b06d4c8b",
+    "tracked_changes": true
+  },
+  "host_at_stop": {
+    "loadavg": [
+      0.16,
+      0.38,
+      0.33
+    ],
+    "uptime_s": 18065,
+    "cpus": 4,
+    "qemu_pid": 43653,
+    "qemu_uptime_s": 208
+  }
+}
