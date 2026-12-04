@@ -13,13 +13,15 @@ http_ok() { [ "$(ip netns exec cli curl -s -o /dev/null -m 5 -w '%{http_code}' h
 twin_ok() { bash "$ROOT/network/twin_net.sh" status 2>/dev/null | grep -q '^ALL OK'; }
 
 # IMP-07: reinfection threshold from the frozen model's benign post-heal risk (model_card.json, MOD-01):
-# p99 of healing + benign-after-heal windows, rounded up to 5, kept within [60, 95]. Default rule 80 if absent.
+# p99 of post-grace healing windows (and benign after a heal), rounded up to 5, kept within [60, 95]. Default rule 80 if absent.
 reinfect_threshold() {
   python3 -I - "$ROOT/$MODEL_DIR/model_card.json" <<'EOF'
 import json, math, sys
 try:
     ph = json.load(open(sys.argv[1])).get("post_heal_risk", {})
-    p = max(v["p99"] for v in ph.values())
+    # what the rule sees on a clean twin: after the grace period (post_grace), else benign after a heal
+    src = [ph[k] for k in ("post_grace", "benign_after_heal") if k in ph] or list(ph.values())
+    p = max(v["p99"] for v in src)
     print(int(min(95, max(60, 5 * math.ceil((p + 0.01) / 5)))))
 except Exception:
     print(80)

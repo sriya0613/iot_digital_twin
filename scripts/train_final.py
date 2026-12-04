@@ -15,7 +15,7 @@ Steps (all decisions on train/val sessions; the test sessions are scored once, a
   5. Test sessions: per-session and pooled precision / recall / F1 / FPR / MCC and false alarms per hour.
   6. The frozen model = exactly the model evaluated (trained on train sessions only).
   7. Post-heal benign threshold (for IMP-07 / the verification rule): the frozen model's risk on windows
-     labelled 'healing' and on the first benign minutes after a heal, in train + val sessions.
+     labelled 'healing', on the post-grace part of each heal, and on benign windows after a heal (train + val).
 """
 import argparse
 import json
@@ -166,8 +166,20 @@ def main():
                 post.append(("benign_after_heal", i))
             elif lab[i] == "malware":
                 heal_end = None
+    # post-grace: the heal episode is labelled for the restore + 150 s pad (collect_session.sh HEAL_PAD); the
+    # engine ignores the first 90 s after the restore (grace), so the last (150-90)/5 = 12 healing windows of
+    # each heal are what the verification/reinfection rule actually sees on a clean twin.
+    runs, cur = [], []
+    for k, i in post:
+        if k == "healing" and cur and t0[i] - t0[cur[-1]] > 2 * WIN_S:
+            runs.append(cur); cur = []
+        if k == "healing":
+            cur.append(i)
+    if cur:
+        runs.append(cur)
+    post += [("post_grace", i) for r in runs for i in r[-12:]]
     ph = {}
-    for kind in ("healing", "benign_after_heal"):
+    for kind in ("healing", "post_grace", "benign_after_heal"):
         ii = [i for k, i in post if k == kind]
         if not ii:
             continue
