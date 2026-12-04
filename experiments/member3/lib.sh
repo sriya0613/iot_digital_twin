@@ -94,5 +94,8 @@ preflight() {
   ip netns exec atk ip route | grep -q default && { echo "atk namespace has a default route - refusing"; exit 1; }
   twin_ok || { echo "twin not ALL OK - sudo NOWATCHDOG=1 bash network/twin_net.sh up"; exit 1; }
   command -v nmap >/dev/null && command -v hping3 >/dev/null || { echo "nmap/hping3 missing"; exit 1; }
+  # the detector and engine run as root: root's python must have the model's packages and load the model
+  ( cd "$ROOT" && python3 -c "import sys; sys.path.insert(0,'.'); from threat_model_v3 import HybridModel; HybridModel.load('$MODEL_DIR')" ) >/dev/null 2>&1 \
+    || { echo "root's python3 cannot load $MODEL_DIR (missing package or version mismatch):"; ( cd "$ROOT" && python3 -c "import sys; sys.path.insert(0,'.'); from threat_model_v3 import HybridModel; HybridModel.load('$MODEL_DIR')" 2>&1 | tail -2 ); exit 1; }
   REINFECT=$(reinfect_threshold)
 }
