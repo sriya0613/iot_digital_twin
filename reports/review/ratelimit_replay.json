@@ -1,0 +1,81 @@
+{
+ "12h_benign_run": {
+  "hours": 12.02,
+  "windows": 8651,
+  "deployed (1 window >=30)": {
+   "actions_per_hour": 54.9
+  },
+  "2 consecutive >=30": {
+   "actions_per_hour": 9.5
+  },
+  "3 consecutive >=30": {
+   "actions_per_hour": 2.7
+  },
+  "hysteresis: enter >=40, stay >=30": {
+   "actions_per_hour": 25.3
+  }
+ },
+ "test_sessions": {
+  "deployed (1 window >=30)": {
+   "benign_actions_per_hour": 18.5,
+   "episodes_with_any_action": {
+    "beacon": "3/6",
+    "scan": "6/6",
+    "dos": "3/3",
+    "bruteforce": "3/3"
+   },
+   "median_s_to_first_action": {
+    "beacon": 30.0,
+    "scan": 0.0,
+    "dos": 0.0,
+    "bruteforce": 0.0
+   }
+  },
+  "2 consecutive >=30": {
+   "benign_actions_per_hour": 2.1,
+   "episodes_with_any_action": {
+    "beacon": "0/6",
+    "scan": "6/6",
+    "dos": "3/3",
+    "bruteforce": "3/3"
+   },
+   "median_s_to_first_action": {
+    "beacon": null,
+    "scan": 12.5,
+    "dos": 0.0,
+    "bruteforce": 0.0
+   }
+  },
+  "3 consecutive >=30": {
+   "benign_actions_per_hour": 2.1,
+   "episodes_with_any_action": {
+    "beacon": "0/6",
+    "scan": "6/6",
+    "dos": "3/3",
+    "bruteforce": "3/3"
+   },
+   "median_s_to_first_action": {
+    "beacon": null,
+    "scan": 12.5,
+    "dos": 0.0,
+    "bruteforce": 0.0
+   }
+  },
+  "hysteresis: enter >=40, stay >=30": {
+   "benign_actions_per_hour": 12.4,
+   "episodes_with_any_action": {
+    "beacon": "2/6",
+    "scan": "6/6",
+    "dos": "3/3",
+    "bruteforce": "3/3"
+   },
+   "median_s_to_first_action": {
+    "beacon": 17.5,
+    "scan": 0.0,
+    "dos": 0.0,
+    "bruteforce": 0.0
+   }
+  }
+ },
+ "note": "offline replay of recorded risk streams; quarantine (r>70) unchanged; not a live result"
+}
