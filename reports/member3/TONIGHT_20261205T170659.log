@@ -1,0 +1,93 @@
+[2026-12-05 17:06:59] === 1 bypass (E13) + controller failure (E11) on the final 12-rule system
+[17:09:28]   C6_control_plane trial 5: ryu=000 dashboard=000 (000 = refused)
+[17:09:28] host ping during quarantine after all cases: 1 (expect 1)
+
+===== RESULT E13 (20261205T170659, git f088a78) =====
+case                          delivered/sent  (quarantined cases: expect 0; controls: expect >0)
+C0_control_no_quarantine       50/25
+C1_own_identity                0/25
+C2_spoof_host_ip               0/25
+C3_spoof_host_mac_ip           0/25
+C4_spoof_device_to_host        0/25
+C5a_control_arp_no_quarantine  5/25
+C5_arp_for_twin                0/25
+C6_control_plane               0/10
+[17:09:28] cleanup: restoring atk interface, starting Ryu if down, releasing containment
+[17:09:28] our rules left on switch: 0 (expect 0)
+[17:19:04] B trial 5: isolate with Ryu down -> 'ok': False rules=0 atk=1
+
+===== RESULT E11 (20261205T170928, git f088a78) =====
+A trial 1: Ryu down 60 s -> attacker reached twin 0/50 probes (first at t=never s), host 50/50, emulator alive 50/50; rules at 60 s=12; fail-open=0; after restart: 12 rules, atk=0
+A trial 2: Ryu down 60 s -> attacker reached twin 0/51 probes (first at t=never s), host 51/51, emulator alive 51/51; rules at 60 s=12; fail-open=0; after restart: 12 rules, atk=0
+A trial 3: Ryu down 60 s -> attacker reached twin 0/52 probes (first at t=never s), host 52/52, emulator alive 52/52; rules at 60 s=12; fail-open=0; after restart: 12 rules, atk=0
+A trial 4: Ryu down 60 s -> attacker reached twin 0/49 probes (first at t=never s), host 49/49, emulator alive 49/49; rules at 60 s=12; fail-open=0; after restart: 12 rules, atk=0
+A trial 5: Ryu down 60 s -> attacker reached twin 0/50 probes (first at t=never s), host 50/50, emulator alive 50/50; rules at 60 s=12; fail-open=0; after restart: 12 rules, atk=0
+B trial 1: isolate with Ryu down -> rules installed=0, attacker reaches twin=1, host=1, emulator=1
+B trial 2: isolate with Ryu down -> rules installed=0, attacker reaches twin=1, host=1, emulator=1
+B trial 3: isolate with Ryu down -> rules installed=0, attacker reaches twin=1, host=1, emulator=1
+B trial 4: isolate with Ryu down -> rules installed=0, attacker reaches twin=1, host=1, emulator=1
+B trial 5: isolate with Ryu down -> rules installed=0, attacker reaches twin=1, host=1, emulator=1
+[17:19:23] cleanup: restoring atk interface, starting Ryu if down, releasing containment
+[17:19:24] our rules left on switch: 0 (expect 0)
+[2026-12-05 17:19:24] === 2 controller retry x5
+===== RESULT isolate retry (20261205T171924, git f088a78) =====
+with Ryu down:            rules=0 atk=reaches (expect rules=0, atk reaches; notifications >= 1: 1)
+after Ryu is back:        rules=12 atk=blocked (expect rules=12 atk=blocked), quarantine installed 5 s after Ryu returned
+after the engine stopped: rules=12 atk=blocked (expect rules=12 atk=blocked)
+[17:20:35] cleanup: Ryu connected=yes, rules left 0 (expect 0)
+===== RESULT isolate retry (20261205T172036, git f088a78) =====
+with Ryu down:            rules=0 atk=reaches (expect rules=0, atk reaches; notifications >= 1: 1)
+after Ryu is back:        rules=12 atk=blocked (expect rules=12 atk=blocked), quarantine installed 5 s after Ryu returned
+after the engine stopped: rules=12 atk=blocked (expect rules=12 atk=blocked)
+[17:21:44] cleanup: Ryu connected=yes, rules left 0 (expect 0)
+===== RESULT isolate retry (20261205T172144, git f088a78) =====
+with Ryu down:            rules=0 atk=reaches (expect rules=0, atk reaches; notifications >= 1: 1)
+after Ryu is back:        rules=12 atk=blocked (expect rules=12 atk=blocked), quarantine installed 5 s after Ryu returned
+after the engine stopped: rules=12 atk=blocked (expect rules=12 atk=blocked)
+[17:22:54] cleanup: Ryu connected=yes, rules left 0 (expect 0)
+===== RESULT isolate retry (20261205T172254, git f088a78) =====
+with Ryu down:            rules=0 atk=reaches (expect rules=0, atk reaches; notifications >= 1: 1)
+after Ryu is back:        rules=12 atk=blocked (expect rules=12 atk=blocked), quarantine installed 5 s after Ryu returned
+after the engine stopped: rules=12 atk=blocked (expect rules=12 atk=blocked)
+[17:24:04] cleanup: Ryu connected=yes, rules left 0 (expect 0)
+===== RESULT isolate retry (20261205T172404, git f088a78) =====
+with Ryu down:            rules=0 atk=reaches (expect rules=0, atk reaches; notifications >= 1: 1)
+after Ryu is back:        rules=12 atk=blocked (expect rules=12 atk=blocked), quarantine installed 6 s after Ryu returned
+after the engine stopped: rules=12 atk=blocked (expect rules=12 atk=blocked)
+[17:25:19] cleanup: Ryu connected=yes, rules left 0 (expect 0)
+[2026-12-05 17:25:19] === 3 re-attack, isolated through grace
+[2026-12-05 17:25:27] E10 start: delays {10 30 60} x 5, re-attack 150s DoS, model models_v4, reinfect>60, isolate-through-grace=1, git f088a78
+[2026-12-05 17:31:17] trial 1/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 34.6 s after re-attack
+[2026-12-05 17:36:09] trial 2/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 42.1 s after re-attack
+[2026-12-05 17:42:01] trial 3/15 delay 60s: other_quarantine (first heal verify=verified) recontained 38.7 s after re-attack
+[2026-12-05 17:48:11] trial 4/15 delay 30s: other_quarantine (first heal verify=verified) recontained 55.8 s after re-attack
+[2026-12-05 17:53:46] trial 5/15 delay 30s: other_quarantine (first heal verify=verified) recontained 9.2 s after re-attack
+[2026-12-05 17:59:39] trial 6/15 delay 60s: other_quarantine (first heal verify=verified) recontained 38.2 s after re-attack
+[2026-12-05 18:05:03] trial 7/15 delay 30s: other_quarantine (first heal verify=verified) recontained 6.0 s after re-attack
+[2026-12-05 18:13:10] trial 8/15 delay 60s: other_quarantine (first heal verify=verified) recontained 73.6 s after re-attack
+[2026-12-05 18:18:44] trial 9/15 delay 30s: other_quarantine (first heal verify=verified) recontained 6.2 s after re-attack
+[2026-12-05 18:25:26] trial 10/15 delay 30s: other_quarantine (first heal verify=verified) recontained 63.9 s after re-attack
+[2026-12-05 18:30:48] trial 11/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 32.8 s after re-attack
+[2026-12-05 18:36:35] trial 12/15 delay 60s: other_quarantine (first heal verify=verified) recontained 6.1 s after re-attack
+[2026-12-05 18:42:58] trial 13/15 delay 10s: other_quarantine (first heal verify=verified) recontained 81.2 s after re-attack
+[2026-12-05 18:51:13] trial 14/15 delay 60s: other_quarantine (first heal verify=verified) recontained 25.5 s after re-attack
+[2026-12-05 18:56:06] trial 15/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 16.2 s after re-attack
+[2026-12-05 18:56:06] E10 done: 15 trials
+[2026-12-05 18:56:15] stopped
+[2026-12-05 18:56:15] === 4 meter vs client
+[2026-12-05 18:57:04] trial 3 meter on done
+meter off: ping 60 replies, median RTT 1.74 ms | page loads 60 x HTTP 200 of 60, median 0.046 s, p95 0.065 s
+meter on : ping 60 replies, median RTT 1.83 ms | page loads 60 x HTTP 200 of 60, median 0.049 s, p95 0.065 s
+[2026-12-05 18:57:04] done
+[2026-12-05 18:57:04] === 5 collector capture
+[2026-12-05 18:57:38] u1000 trial 1: OVS rx(atk) 14376 | tcpdump 21570 | collector NA
+[2026-12-05 18:58:22] u1000 trial 2: OVS rx(atk) 14060 | tcpdump 21103 | collector NA
+[2026-12-05 18:59:06] u1000 trial 3: OVS rx(atk) 13356 | tcpdump 20052 | collector NA
+[2026-12-05 18:59:50] u100 trial 1: OVS rx(atk) 61803 | tcpdump 92750 | collector NA
+[2026-12-05 19:00:34] u100 trial 2: OVS rx(atk) 47166 | tcpdump 70756 | collector NA
+[2026-12-05 19:01:18] u100 trial 3: OVS rx(atk) 55318 | tcpdump 82998 | collector NA
+[2026-12-05 19:02:14] flood trial 1: OVS rx(atk) 1780718 | tcpdump 1837480 | collector NA
+[2026-12-05 19:03:07] flood trial 2: OVS rx(atk) 1712480 | tcpdump 1324107 | collector NA
+[2026-12-05 19:04:25] flood trial 3: OVS rx(atk) 3654164 | tcpdump 3710594 | collector NA
+[2026-12-05 19:04:40] done (collector and tcpdump count all packets on the mirror in the 25 s, including the twin's replies)
+[2026-12-05 19:04:40] === all done

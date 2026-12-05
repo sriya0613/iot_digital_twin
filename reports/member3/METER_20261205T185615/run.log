@@ -1,0 +1,21 @@
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.014 s) 
+{'ok': True, 'verified': True, 'detail': 'dpid 99778442468679', 'seconds': 0.014}
+[2026-12-05 18:56:27] trial 1 meter off done
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.019 s) 
+{'ok': True, 'verified': True, 'detail': 'dpid 99778442468679', 'seconds': 0.019}
+[2026-12-05 18:56:35] trial 1 meter on done
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.012 s) 
+{'ok': True, 'verified': True, 'detail': 'dpid 99778442468679', 'seconds': 0.012}
+[2026-12-05 18:56:42] trial 2 meter off done
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.015 s) 
+{'ok': True, 'verified': True, 'detail': 'dpid 99778442468679', 'seconds': 0.015}
+[2026-12-05 18:56:49] trial 2 meter on done
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.014 s) 
+{'ok': True, 'verified': True, 'detail': 'dpid 99778442468679', 'seconds': 0.014}
+[2026-12-05 18:56:57] trial 3 meter off done
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.018 s) 
+{'ok': True, 'verified': True, 'detail': 'dpid 99778442468679', 'seconds': 0.018}
+[2026-12-05 18:57:04] trial 3 meter on done
+meter off: ping 60 replies, median RTT 1.74 ms | page loads 60 x HTTP 200 of 60, median 0.046 s, p95 0.065 s
+meter on : ping 60 replies, median RTT 1.83 ms | page loads 60 x HTTP 200 of 60, median 0.049 s, p95 0.065 s
+[2026-12-05 18:57:04] done

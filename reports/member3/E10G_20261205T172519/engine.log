@@ -1,0 +1,913 @@
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  37] malicious -> RATE_LIMIT  (risk 37 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.011 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.017 s) 
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.067 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 118 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 117.9 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  34] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  46] ignored - 192.168.0.1 is restoring / in grace period
+[risk  41] ignored - 192.168.0.1 is restoring / in grace period
+[risk  53] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  50] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  43] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.005 s) 
+    -> independent checks after release: all passed
+[risk  70] 192.168.0.1 high while verifying its heal - waiting for the next window
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+[risk  97] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 REINFECTED: 2 windows > 60 after the heal
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.047 s) 
+    -> ESCALATE 192.168.0.1: reinfected after heal (risk 97). Auto-reset stopped, device stays isolated until a human clears it.
+[risk  97] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  71] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  38] malicious -> RATE_LIMIT  (risk 38 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.010 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.005 s) 
+[risk  45] malicious -> RATE_LIMIT  (risk 45 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+[risk  30] malicious -> RATE_LIMIT  (risk 30 in 30-70, top feature frac_udp)
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.036 s) 
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.085 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 69 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 68.6 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  95] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  65] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  31] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  42] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  41] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  41] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.005 s) 
+    -> independent checks after release: all passed
+[risk  70] 192.168.0.1 high while verifying its heal - waiting for the next window
+[risk  36] malicious -> RATE_LIMIT  (risk 36 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[risk  97] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 REINFECTED: 2 windows > 60 after the heal
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.057 s) 
+    -> ESCALATE 192.168.0.1: reinfected after heal (risk 97). Auto-reset stopped, device stays isolated until a human clears it.
+[risk  97] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  89] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  96] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  71] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.056 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 73 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 72.7 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  97] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  65] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  30] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  44] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  67] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.005 s) 
+    -> independent checks after release: all passed
+[risk  71] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+[risk  84] malicious -> QUARANTINE  (risk 84 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.034 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  34] malicious -> RATE_LIMIT  (risk 34 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.011 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[risk  37] malicious -> RATE_LIMIT  (risk 37 in 30-70, top feature frac_udp)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.012 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+[risk  84] malicious -> QUARANTINE  (risk 84 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.027 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 68 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 68.1 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  46] ignored - 192.168.0.1 is restoring / in grace period
+[risk  74] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  26] ignored - 192.168.0.1 is restoring / in grace period
+[risk  49] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  53] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+    -> independent checks after release: all passed
+[risk  70] 192.168.0.1 high while verifying its heal - waiting for the next window
+[risk  37] malicious -> RATE_LIMIT  (risk 37 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.009 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+[risk  82] malicious -> QUARANTINE  (risk 82 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.144 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  39] malicious -> RATE_LIMIT  (risk 39 in 30-70, top feature energy_mean_power)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.009 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+[risk  34] malicious -> RATE_LIMIT  (risk 34 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+[risk  82] malicious -> QUARANTINE  (risk 82 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.120 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 69 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 68.9 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  92] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  18] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  42] ignored - 192.168.0.1 is restoring / in grace period
+[risk  51] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.005 s) 
+    -> independent checks after release: all passed
+[risk  40] malicious -> RATE_LIMIT  (risk 40 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+[risk  39] malicious -> RATE_LIMIT  (risk 39 in 30-70, top feature n_broadcast)
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.045 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  45] malicious -> RATE_LIMIT  (risk 45 in 30-70, top feature energy_mean_power)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.009 s) 
+[risk  34] malicious -> RATE_LIMIT  (risk 34 in 30-70, top feature energy_cpu_util)
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[risk  34] malicious -> RATE_LIMIT  (risk 34 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[risk  92] malicious -> QUARANTINE  (risk 92 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.036 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 71 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 70.7 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  97] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  34] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  53] ignored - 192.168.0.1 is restoring / in grace period
+[risk  23] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  41] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.005 s) 
+    -> independent checks after release: all passed
+[risk  66] 192.168.0.1 high while verifying its heal - waiting for the next window
+[risk  31] malicious -> RATE_LIMIT  (risk 31 in 30-70, top feature std_iat)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[risk  93] malicious -> QUARANTINE  (risk 93 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.082 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.025 s) 
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.010 s) 
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.015 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.012 s) 
+[risk  91] malicious -> QUARANTINE  (risk 91 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.119 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 69 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 68.8 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  74] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  43] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  47] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  50] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.012 s) 
+    -> independent checks after release: all passed
+[risk  71] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+[risk  86] malicious -> QUARANTINE  (risk 86 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.113 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  30] malicious -> RATE_LIMIT  (risk 30 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.023 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.011 s) 
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.015 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.010 s) 
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.043 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 136 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 136.1 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  97] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  74] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  69] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  90] ignored - 192.168.0.1 is restoring / in grace period
+[risk  32] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  53] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  65] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  67] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  68] ignored - 192.168.0.1 is restoring / in grace period
+[risk  45] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.051 s) 
+    -> independent checks after release: all passed
+[risk  71] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.823 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.024 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.010 s) 
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.016 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.018 s) 
+[risk  82] malicious -> QUARANTINE  (risk 82 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.384 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 72 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 71.9 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  90] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  74] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  41] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  51] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.013 s) 
+    -> independent checks after release: all passed
+[risk  71] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.122 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.022 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.012 s) 
+[risk  36] malicious -> RATE_LIMIT  (risk 36 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.020 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+[risk  85] malicious -> QUARANTINE  (risk 85 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.128 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 76 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 75.5 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  65] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  36] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+    -> independent checks after release: all passed
+[risk  39] malicious -> RATE_LIMIT  (risk 39 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.011 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+[risk  83] malicious -> QUARANTINE  (risk 83 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (3.310 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  65] malicious -> RATE_LIMIT  (risk 65 in 30-70, top feature energy_mean_power)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.011 s) 
+[risk  57] malicious -> RATE_LIMIT  (risk 57 in 30-70, top feature energy_mean_power)
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+[risk  36] malicious -> RATE_LIMIT  (risk 36 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.011 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.010 s) 
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.013 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.013 s) 
+[risk  96] malicious -> QUARANTINE  (risk 96 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.086 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 70 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 70.3 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  90] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  74] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  89] ignored - 192.168.0.1 is restoring / in grace period
+[risk  36] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  41] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  42] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  49] ignored - 192.168.0.1 is restoring / in grace period
+[risk  51] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.013 s) 
+    -> independent checks after release: all passed
+[risk  63] 192.168.0.1 high while verifying its heal - waiting for the next window
+[risk  97] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 REINFECTED: 2 windows > 60 after the heal
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.125 s) 
+    -> ESCALATE 192.168.0.1: reinfected after heal (risk 97). Auto-reset stopped, device stays isolated until a human clears it.
+[risk  97] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  97] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  82] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  96] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+[risk  85] 192.168.0.1 is held for a human (reinfected after heal (risk 97)) - not resetting
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  82] malicious -> QUARANTINE  (risk 82 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.042 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 70 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 69.9 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  82] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  66] ignored - 192.168.0.1 is restoring / in grace period
+[risk  79] ignored - 192.168.0.1 is restoring / in grace period
+[risk  72] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  31] ignored - 192.168.0.1 is restoring / in grace period
+[risk  50] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+    -> independent checks after release: all passed
+[risk  59] malicious -> RATE_LIMIT  (risk 59 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.015 s) 
+[risk  38] malicious -> RATE_LIMIT  (risk 38 in 30-70, top feature n_broadcast)
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.116 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  46] malicious -> RATE_LIMIT  (risk 46 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.020 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+[risk  37] malicious -> RATE_LIMIT  (risk 37 in 30-70, top feature frac_udp)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.017 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.013 s) 
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.011 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.013 s) 
+[risk  96] malicious -> QUARANTINE  (risk 96 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.042 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 71 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 71.7 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  84] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  83] ignored - 192.168.0.1 is restoring / in grace period
+[risk  65] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  27] ignored - 192.168.0.1 is restoring / in grace period
+[risk  57] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  25] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  37] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  53] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  58] ignored - 192.168.0.1 is restoring / in grace period
+[risk  46] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  53] ignored - 192.168.0.1 is restoring / in grace period
+[risk  41] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+    -> independent checks after release: all passed
+[risk  56] malicious -> RATE_LIMIT  (risk 56 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.014 s) 
+[risk  34] malicious -> RATE_LIMIT  (risk 34 in 30-70, top feature n_broadcast)
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.072 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  35] malicious -> RATE_LIMIT  (risk 35 in 30-70, top feature energy_cpu_util)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.018 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.009 s) 
+[risk  97] malicious -> QUARANTINE  (risk 97 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.173 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 124 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 123.9 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  97] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  60] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  67] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  76] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  73] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  52] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+[risk  39] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  40] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.078 s) 
+    -> independent checks after release: all passed
+[risk  56] malicious -> RATE_LIMIT  (risk 56 in 30-70, top feature n_broadcast)
+    -> RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.019 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.008 s) 
+[verify] 192.168.0.1 heal VERIFIED: 3 low-risk windows after the reset
+[risk  82] malicious -> QUARANTINE  (risk 82 > 70, top feature n_http)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.266 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+=== reading follow /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/E10G_20261205T172519/alerts.jsonl
+[risk  79] malicious -> QUARANTINE  (risk 79 > 70, top feature energy_mean_power)
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.044 s) 
+    -> running restore: bash network/twin_net.sh heal
+[twin_net] removed stale tap1_0
+[twin_net] restoring in tmux session 'twin' (attempt 1; watch: sudo tmux attach -t twin)
+[twin_net] healed: 192.168.0.1 answers through br-twin after 68 s (restore.sh exit 0, attempt 1)
+    -> restored OK in 68.3 s; ignoring 192.168.0.1 for 90 s, then verifying
+    -> independent checks before release: all passed
+    -> checks passed; 192.168.0.1 stays isolated until the 90 s grace period ends
+[risk  31] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  48] ignored - 192.168.0.1 is restoring / in grace period
+[risk  77] ignored - 192.168.0.1 is restoring / in grace period
+[risk  71] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  78] ignored - 192.168.0.1 is restoring / in grace period
+[risk  97] ignored - 192.168.0.1 is restoring / in grace period
+[risk  91] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  75] ignored - 192.168.0.1 is restoring / in grace period
+[risk  80] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  81] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  35] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  42] ignored - 192.168.0.1 is restoring / in grace period
+[risk  54] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  61] ignored - 192.168.0.1 is restoring / in grace period
+[risk  38] ignored - 192.168.0.1 is restoring / in grace period
+[risk  55] ignored - 192.168.0.1 is restoring / in grace period
+[risk  59] ignored - 192.168.0.1 is restoring / in grace period
+[risk  51] ignored - 192.168.0.1 is restoring / in grace period
+[risk  62] ignored - 192.168.0.1 is restoring / in grace period
+[risk  64] ignored - 192.168.0.1 is restoring / in grace period
+[risk  42] ignored - 192.168.0.1 is restoring / in grace period
+[risk  63] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  56] ignored - 192.168.0.1 is restoring / in grace period
+[risk  70] ignored - 192.168.0.1 is restoring / in grace period
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> independent checks after release: all passed
+[risk  63] 192.168.0.1 high while verifying its heal - waiting for the next window
+[risk  97] 192.168.0.1 high while verifying its heal - waiting for the next window
+[verify] 192.168.0.1 REINFECTED: 2 windows > 60 after the heal
+    -> ISOLATE 192.168.0.1 via Ryu: ok=True verified=True (0.166 s) 
+    -> ESCALATE 192.168.0.1: reinfected after heal (risk 77). Auto-reset stopped, device stays isolated until a human clears it.
+[risk  97] 192.168.0.1 is held for a human (reinfected after heal (risk 77)) - not resetting
+[risk  79] 192.168.0.1 is held for a human (reinfected after heal (risk 77)) - not resetting

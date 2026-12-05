@@ -1,0 +1,65 @@
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 2444   syscalls 0      power 1.03 W
+  win 1    pkts 10235  syscalls 0      power 1.12 W
+  win 2    pkts 6538   syscalls 0      power 1.08 W
+  win 3    pkts 4      syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_u1000_1.jsonl
+[2026-12-05 18:57:38] u1000 trial 1: OVS rx(atk) 14376 | tcpdump 21570 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 1752   syscalls 0      power 1.02 W
+  win 1    pkts 9834   syscalls 0      power 1.12 W
+  win 2    pkts 7450   syscalls 0      power 1.09 W
+  win 3    pkts 0      syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_u1000_2.jsonl
+[2026-12-05 18:58:22] u1000 trial 2: OVS rx(atk) 14060 | tcpdump 21103 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 1684   syscalls 0      power 1.02 W
+  win 1    pkts 10706  syscalls 0      power 1.13 W
+  win 2    pkts 6762   syscalls 0      power 1.08 W
+  win 3    pkts 10     syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_u1000_3.jsonl
+[2026-12-05 18:59:06] u1000 trial 3: OVS rx(atk) 13356 | tcpdump 20052 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 2830   syscalls 0      power 1.03 W
+  win 1    pkts 18899  syscalls 0      power 1.22 W
+  win 2    pkts 10915  syscalls 0      power 1.13 W
+  win 3    pkts 0      syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_u100_1.jsonl
+[2026-12-05 18:59:50] u100 trial 1: OVS rx(atk) 61803 | tcpdump 92750 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 3156   syscalls 0      power 1.04 W
+  win 1    pkts 15454  syscalls 0      power 1.18 W
+  win 2    pkts 8642   syscalls 0      power 1.10 W
+  win 3    pkts 0      syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_u100_2.jsonl
+[2026-12-05 19:00:34] u100 trial 2: OVS rx(atk) 47166 | tcpdump 70756 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 3205   syscalls 0      power 1.04 W
+  win 1    pkts 17321  syscalls 0      power 1.21 W
+  win 2    pkts 8724   syscalls 0      power 1.10 W
+  win 3    pkts 2      syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_u100_3.jsonl
+[2026-12-05 19:01:18] u100 trial 3: OVS rx(atk) 55318 | tcpdump 82998 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 3748   syscalls 0      power 1.04 W
+  win 1    pkts 20426  syscalls 0      power 1.24 W
+  win 2    pkts 10718  syscalls 0      power 1.13 W
+  win 3    pkts 262    syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_flood_1.jsonl
+[2026-12-05 19:02:14] flood trial 1: OVS rx(atk) 1780718 | tcpdump 1837480 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 4550   syscalls 0      power 1.05 W
+  win 1    pkts 21425  syscalls 0      power 1.25 W
+  win 2    pkts 9164   syscalls 0      power 1.11 W
+  win 3    pkts 198    syscalls 0      power 1.00 W
+[+] recorded 4 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_flood_2.jsonl
+[2026-12-05 19:03:07] flood trial 2: OVS rx(atk) 1712480 | tcpdump 1324107 | collector NA
+[*] monitors: network=twin-mon  syscall=off  energy=off  (window 5.0s). Ctrl-C to stop.
+  win 0    pkts 5319   syscalls 0      power 1.06 W
+  win 1    pkts 23943  syscalls 0      power 1.28 W
+  win 2    pkts 24433  syscalls 0      power 1.28 W
+  win 3    pkts 23002  syscalls 0      power 1.27 W
+  win 4    pkts 23568  syscalls 0      power 1.27 W
+[+] recorded 5 raw windows to /home/vboxuser/firmae/FirmAE/person3-v2/reports/member3/CAPTURE_20261205T185704/raw_flood_3.jsonl
+[2026-12-05 19:04:25] flood trial 3: OVS rx(atk) 3654164 | tcpdump 3710594 | collector NA
+[2026-12-05 19:04:40] done (collector and tcpdump count all packets on the mirror in the 25 s, including the twin's replies)

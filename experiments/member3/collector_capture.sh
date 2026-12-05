@@ -26,7 +26,7 @@ for rate in u1000 u100 flood; do for t in $(seq 1 "$N"); do
   else ip netns exec atk timeout 10 hping3 -S -i $rate -p 80 $DEV >/dev/null 2>&1; fi
   r1=$(rx); wait $REC; kill -INT $TD; sleep 2
   TCP=$(tcpdump -r "$PC" 2>/dev/null | wc -l)
-  COL=$(python3 -I -c "import json,sys;print(int(sum(json.loads(l)['features']['pkt_count'] for l in open(sys.argv[1]) if l.strip())))" "$RAW" 2>/dev/null || echo NA)
+  COL=$(python3 -I -c "import json,sys;print(int(sum(json.loads(l)['raw']['pkt_count'] for l in open(sys.argv[1]) if l.strip())))" "$RAW" 2>/dev/null || echo NA)
   echo "$rate,$t,$((r1 - r0)),$TCP,$COL" >>"$OUT/capture.csv"
   log "$rate trial $t: OVS rx(atk) $((r1 - r0)) | tcpdump $TCP | collector $COL"
   rm -f "$PC"; sleep 15
