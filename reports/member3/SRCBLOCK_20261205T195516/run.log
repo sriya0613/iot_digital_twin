@@ -1,0 +1,8 @@
+[2026-12-05 19:55:16] source-block baseline: 5 trials, git d5a19e7
+[2026-12-05 19:55:44] trial 1: same IP 0/25, new IP 25/25, new IP+MAC 25/25, client ping 10/10, client web 10/10
+[2026-12-05 19:56:10] trial 2: same IP 0/25, new IP 25/25, new IP+MAC 25/25, client ping 10/10, client web 10/10
+[2026-12-05 19:56:36] trial 3: same IP 0/25, new IP 25/25, new IP+MAC 25/25, client ping 10/10, client web 10/10
+[2026-12-05 19:57:01] trial 4: same IP 0/25, new IP 25/25, new IP+MAC 25/25, client ping 10/10, client web 10/10
+[2026-12-05 19:57:26] trial 5: same IP 0/25, new IP 25/25, new IP+MAC 25/25, client ping 10/10, client web 10/10
+[2026-12-05 19:57:31] done
+[2026-12-05 19:57:31] stopped

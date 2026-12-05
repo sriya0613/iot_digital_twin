@@ -1,0 +1,11 @@
+trial,class,t_traffic_start,t_traffic_end,stopped_early,outcome,heal_ok,verify,held,db
+1,finscan,1796481733.128845338,1796481749.400433851,0,healed,1,verified,"",trial_1.db
+2,finscan,1796481967.605765280,1796481983.684739331,0,healed,1,verified,"",trial_2.db
+3,udpflood,1796482201.654874760,1796482223.429635328,1,healed,1,verified,"",trial_3.db
+4,udpflood,1796482426.287000850,1796482456.682598418,1,healed,1,verified,"",trial_4.db
+5,udpflood,1796482658.467700435,1796482671.592637936,1,healed,1,verified,"",trial_5.db
+6,finscan,1796482885.033370810,1796482901.104322169,0,healed,1,verified,"",trial_6.db
+7,udpflood,1796483118.966565256,1796483142.875085605,1,healed,1,verified,"",trial_7.db
+8,finscan,1796483351.288078074,1796483367.365161590,0,healed,1,verified,"",trial_8.db
+9,finscan,1796483590.388436017,1796483609.542302692,1,healed,1,verified,"",trial_9.db
+10,udpflood,1796483822.485087651,1796483847.003598300,1,healed,1,verified,"",trial_10.db
