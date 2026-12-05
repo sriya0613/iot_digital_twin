@@ -1,0 +1,50 @@
+{
+  "10": {
+    "n": 5,
+    "caught": 5,
+    "ci95": [
+      0.566,
+      1
+    ],
+    "by": {
+      "reinfection_rule": 5
+    },
+    "t_recontain_s": {
+      "median": 99.8,
+      "min": 86.9,
+      "max": 118.5
+    }
+  },
+  "30": {
+    "n": 5,
+    "caught": 5,
+    "ci95": [
+      0.566,
+      1
+    ],
+    "by": {
+      "reinfection_rule": 5
+    },
+    "t_recontain_s": {
+      "median": 72.5,
+      "min": 64.6,
+      "max": 85.3
+    }
+  },
+  "60": {
+    "n": 5,
+    "caught": 5,
+    "ci95": [
+      0.566,
+      1
+    ],
+    "by": {
+      "reinfection_rule": 5
+    },
+    "t_recontain_s": {
+      "median": 41.8,
+      "min": 28.2,
+      "max": 57.8
+    }
+  }
+}

@@ -1,0 +1,48 @@
+[2026-12-05 12:46:15] E10 start: delays {10 30 60} x 5, re-attack 150s DoS, model models_v4, reinfect>60, git 4c34bbe
+[2026-12-05 12:50:31] trial 1/15 delay 30s: reinfection_rule (first heal verify=reinfected) recontained 72.5 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 12:55:16] trial 2/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 99.8 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 12:59:47] trial 3/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 109.2 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.002 s) 
+[2026-12-05 13:03:51] trial 4/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 92.5 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:08:05] trial 5/15 delay 60s: reinfection_rule (first heal verify=reinfected) recontained 28.2 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.010 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+[2026-12-05 13:12:21] trial 6/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 86.9 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.019 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.005 s) 
+[2026-12-05 13:17:09] trial 7/15 delay 60s: reinfection_rule (first heal verify=reinfected) recontained 40.8 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:21:41] trial 8/15 delay 60s: reinfection_rule (first heal verify=reinfected) recontained 57.8 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[2026-12-05 13:26:15] trial 9/15 delay 10s: reinfection_rule (first heal verify=reinfected) recontained 118.5 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:30:34] trial 10/15 delay 60s: reinfection_rule (first heal verify=reinfected) recontained 41.8 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:34:43] trial 11/15 delay 60s: reinfection_rule (first heal verify=reinfected) recontained 43.8 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:38:58] trial 12/15 delay 30s: reinfection_rule (first heal verify=reinfected) recontained 64.6 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:43:16] trial 13/15 delay 30s: reinfection_rule (first heal verify=reinfected) recontained 72.5 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.006 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:47:47] trial 14/15 delay 30s: reinfection_rule (first heal verify=reinfected) recontained 85.3 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.004 s) 
+[2026-12-05 13:52:10] trial 15/15 delay 30s: reinfection_rule (first heal verify=reinfected) recontained 79.2 s after re-attack
+    -> RELEASE 192.168.0.1 via Ryu: ok=True verified=True (0.007 s) 
+    -> REMOVE RATE-LIMIT 192.168.0.1 via Ryu: ok=True verified=True (0.003 s) 
+[2026-12-05 13:52:10] E10 done: 15 trials
+[2026-12-05 13:52:18] stopped
