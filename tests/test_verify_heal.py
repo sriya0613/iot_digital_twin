@@ -420,3 +420,39 @@ def test_background_restore_not_released_by_alerts_during_restore(tmp_path):
     assert eng.handle(win(1005, 5)) == "ignored" and eng.handle(win(1010, 5)) == "ignored"
     assert "release" not in net.calls                           # still quarantined while restoring
     assert eng.collect(wait=True) == ["restored"] and net.calls[-1] == "release"
+
+
+def test_isolate_through_grace(tmp_path):                       # review item 2: no attacker access during grace
+    net = RecNet()
+    os.environ["FAKE_RESTORE_LOG"] = str(tmp_path / "restore.log")
+    db = ThreatDatabase(str(tmp_path / "ig.db"))
+    eng = HealingEngine(db, grace=30, containment=net, verifier=StubVerifier(True), isolate_grace=True)
+    assert eng.handle(win(1000, 95)) == "restored"
+    assert "release" not in net.calls                           # still isolated after the checks passed
+    eng.handle(win(1010, 5))                                     # inside the grace period: ignored, no release
+    assert "release" not in net.calls and not db.held_reason("192.168.0.1")
+    t_end = max(eng.ignore["192.168.0.1"])
+    out = [eng.handle(win(t, 5)) for t in (t_end, t_end + 5, t_end + 10)]
+    assert net.calls.count("release") == 1                       # released at the first alert after grace
+    status = sqlite3.connect(str(tmp_path / "ig.db")).execute("SELECT verify_status FROM heals").fetchone()[0]
+    assert status == "verified", (out, status)
+
+
+def test_isolate_through_grace_reinfection(tmp_path):
+    net = RecNet()
+    os.environ["FAKE_RESTORE_LOG"] = str(tmp_path / "restore.log")
+    db = ThreatDatabase(str(tmp_path / "ig2.db"))
+    eng = HealingEngine(db, grace=30, containment=net, verifier=StubVerifier(True), isolate_grace=True)
+    eng.handle(win(1000, 95))
+    t_end = max(eng.ignore["192.168.0.1"])
+    out = [eng.handle(win(t, 95)) for t in (t_end, t_end + 5)]
+    assert out[-1] == "reinfected_held" and net.calls[-1] == "isolate"
+
+
+def test_default_still_releases_right_after_checks(tmp_path):
+    net = RecNet()
+    os.environ["FAKE_RESTORE_LOG"] = str(tmp_path / "restore.log")
+    db = ThreatDatabase(str(tmp_path / "d.db"))
+    eng = HealingEngine(db, grace=30, containment=net, verifier=StubVerifier(True), isolate_grace=False)
+    eng.handle(win(1000, 95))
+    assert "release" in net.calls

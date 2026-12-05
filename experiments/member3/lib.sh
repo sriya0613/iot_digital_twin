@@ -40,7 +40,7 @@ stop_detector() { tmux send-keys -t det C-c 2>/dev/null; sleep 3; pkill -INT -f 
 start_engine() {     # start_engine <alerts file> <db> [extra args]
   local feed=$1 db=$2; shift 2
   tmux kill-session -t eng 2>/dev/null
-  tmux new-session -d -s eng "cd '$ROOT' && HEAL_REINFECT_ABOVE=$REINFECT python3 -u persond/run_pipeline.py --follow '$feed' --db '$db' \
+  tmux new-session -d -s eng "cd '$ROOT' && HEAL_REINFECT_ABOVE=$REINFECT HEAL_ISOLATE_GRACE=${ISOLATE_GRACE:-0} python3 -u persond/run_pipeline.py --follow '$feed' --db '$db' \
       --containment ryu --verify full --restore-cmd 'bash network/twin_net.sh heal' --service-timeout 300 \
       --client-cmd 'ip netns exec cli ping -c1 -W1 $DEV' $* 2>&1 | tee -a '$OUT/engine.log'"
   sleep 3

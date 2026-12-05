@@ -68,14 +68,17 @@ ESCALATE_WINDOW = 600       # ... within 10 minutes -> hold for a human
 RATE_LIMIT_ESCALATE = 120   # rate-limited this long without going back to normal -> notify a human
 STRICT_FOR = 3600           # after an escalation, the policy is strict for this device for 1 hour
 WAIT_FOR_DETECTOR = 600     # detector is resetting: ignore until its heal record arrives (max 10 min)
+ISOLATE_GRACE = os.environ.get("HEAL_ISOLATE_GRACE", "0") == "1"   # keep the device isolated until the grace period ends
 ISOLATE_TRIES = 3           # an isolate is tried this many times (1 s apart) before it is left to the retry loop
 
 
 class HealingEngine:
     def __init__(self, db, restore_cmd=None, containment=None, grace=GRACE_SECONDS, max_heals=MAX_HEALS,
                  escalate_window=ESCALATE_WINDOW, verify_windows=VERIFY_WINDOWS, verifier=None, sleep=time.sleep,
-                 background=False):
+                 background=False, isolate_grace=None):
         self.db = db
+        self.isolate_grace = ISOLATE_GRACE if isolate_grace is None else isolate_grace
+        self.pending_release = {}  # device -> (release_at on the alert clock, heal_id, checks_ok, failed)
         self.verifier = verifier  # optional verify_heal.HealVerifier; None = window-based verification only (default)
         self.restore_cmd = restore_cmd or FAKE_RESTORE
         self.net = containment or Containment("print")
@@ -256,9 +259,18 @@ class HealingEngine:
             if a["risk_score"] > QUARANTINE_ABOVE:
                 print("[risk %3d] %s is held for a human (%s) - not resetting" % (a["risk_score"], dev, held))
             return "held"
+        # isolate-through-grace: the grace period of a passed restore is over -> release now, then the checks
+        # that need the release, then verification (window-based) as usual
+        pr = self.pending_release.get(dev)
+        if pr and a["window_start_epoch"] >= pr[0]:
+            del self.pending_release[dev]
+            res = self._release_and_check(dev, a["window_start_epoch"], *pr[1:])
+            if res != "restored":
+                return res
         # isolated but no longer held -> a human cleared it: lift the isolation. Not while its restore runs in
         # the background: then it is isolated on purpose (IMP-10 live check, 2026-11-26: it was released mid-restore)
-        if (dev in self.isolated or dev in self.pending_isolate) and dev not in self.jobs:
+        if (dev in self.isolated or dev in self.pending_isolate) and dev not in self.jobs \
+                and dev not in self.pending_release:
             print("[clear] %s was cleared by a human" % dev)
             self._release(dev, now)
 
@@ -388,17 +400,28 @@ class HealingEngine:
                 self.db.set_verify(heal_id, "failed")
                 self.hold(dev, "heal checks failed before release: %s" % ", ".join(pre["failed"]), done)
                 return "restored_checks_failed"
-        self._release(dev, done)
+        if self.isolate_grace:
+            # stay isolated (host access only) until the grace period ends; released on the first alert after it
+            self.pending_release[dev] = (done + self.grace, heal_id, checks_ok, failed)
+            self.start_verify(dev, heal_id, done, checks_ok, failed)
+            print("    -> checks passed; %s stays isolated until the %d s grace period ends" % (dev, self.grace))
+            return "restored"
+        return self._release_and_check(dev, done, heal_id, checks_ok, failed, start=True)
+
+    def _release_and_check(self, dev, at, heal_id, checks_ok, failed, start=False):
+        self._release(dev, at)
         if self.verifier is not None and heal_id is not None:
             r = self.verifier.verify(dev, factors=self.verifier.AFTER_RELEASE)
             self.db.record_heal_checks(heal_id, r)
             self._print_checks("after release", r)
             if not r["ok"]:
                 self.db.set_verify(heal_id, "failed")
-                self._isolate(dev, done)
-                self.hold(dev, "heal checks failed after release: %s" % ", ".join(r["failed"]), done)
+                self.verifying.pop(dev, None)
+                self._isolate(dev, at)
+                self.hold(dev, "heal checks failed after release: %s" % ", ".join(r["failed"]), at)
                 return "restored_checks_failed"
-        self.start_verify(dev, heal_id, done, checks_ok, failed)
+        if start:                       # isolate-through-grace started verification when the restore finished
+            self.start_verify(dev, heal_id, at, checks_ok, failed)
         return "restored"
 
 

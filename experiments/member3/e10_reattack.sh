@@ -12,7 +12,7 @@
 set -u
 source "$(dirname "$0")/lib.sh"; cd "$ROOT"
 N=${1:-5}; DELAYS=${DELAYS:-"10 30 60"}; REATTACK_S=${REATTACK_S:-150}
-OUT="$ROOT/reports/member3/E10_$(date +%Y%m%dT%H%M%S)"; mkdir -p "$OUT"; LOG="$OUT/run.log"
+OUT="$ROOT/reports/member3/E10$( [ "${ISOLATE_GRACE:-0}" = 1 ] && echo G)_$(date +%Y%m%dT%H%M%S)"; mkdir -p "$OUT"; LOG="$OUT/run.log"
 ALERTS="$OUT/alerts.jsonl"; : >"$ALERTS"
 preflight
 PLAN=(); for d in $DELAYS; do for i in $(seq 1 "$N"); do PLAN+=("$d"); done; done
@@ -20,7 +20,7 @@ mapfile -t PLAN < <(printf '%s\n' "${PLAN[@]}" | shuf)
 cleanup() { kill $SAMPLER 2>/dev/null; pkill -f "hping3 -S --flood" 2>/dev/null; stop_engine; stop_detector; release_all >/dev/null 2>&1; log "stopped"; chown -R "${SUDO_USER:-vboxuser}" "$OUT"; }
 SAMPLER=""; trap cleanup EXIT
 
-log "E10 start: delays {$DELAYS} x $N, re-attack ${REATTACK_S}s DoS, model $MODEL_DIR, reinfect>$REINFECT, git $(git rev-parse --short HEAD)"
+log "E10 start: delays {$DELAYS} x $N, re-attack ${REATTACK_S}s DoS, model $MODEL_DIR, reinfect>$REINFECT, isolate-through-grace=${ISOLATE_GRACE:-0}, git $(git rev-parse --short HEAD)"
 wait_ready || exit 1
 start_detector "$ALERTS" || exit 1
 echo "trial,t,rules,atk" >"$OUT/samples.csv"
