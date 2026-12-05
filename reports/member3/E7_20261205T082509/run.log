@@ -1,0 +1,63 @@
+[2026-12-05 08:25:15] E7 start: 60 trials (10 x {scan scan-slow bruteforce dos beacon benign}), seed 1796439315, model models_v4, reinfect>60, git 4c34bbe
+[2026-12-05 08:29:12] trial 1/60 beacon: outcome rate_limit heal_ok= verify= 
+[2026-12-05 08:36:20] trial 2/60 benign: outcome rate_limit heal_ok= verify= 
+[2026-12-05 08:43:09] trial 3/60 benign: outcome rate_limit heal_ok= verify= 
+[2026-12-05 08:47:09] trial 4/60 scan: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 08:54:18] trial 5/60 benign: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:01:23] trial 6/60 benign: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:05:19] trial 7/60 scan: outcome healed heal_ok=1 verify=verified 
+[2026-12-05 09:09:15] trial 8/60 scan: outcome healed heal_ok=1 verify=verified 
+[2026-12-05 09:12:51] trial 9/60 scan-slow: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:17:11] trial 10/60 scan-slow: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 09:20:54] trial 11/60 beacon: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:24:36] trial 12/60 beacon: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:28:13] trial 13/60 scan-slow: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:31:56] trial 14/60 beacon: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:35:32] trial 15/60 scan-slow: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:39:54] trial 16/60 scan-slow: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 09:43:58] trial 17/60 scan-slow: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 09:47:35] trial 18/60 scan-slow: outcome rate_limit heal_ok= verify= 
+[2026-12-05 09:51:53] trial 19/60 scan-slow: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 09:55:52] trial 20/60 scan-slow: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 09:59:34] trial 21/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:03:18] trial 22/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:07:00] trial 23/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:10:54] trial 24/60 scan: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:14:50] trial 25/60 scan: outcome healed heal_ok=1 verify=verified 
+[2026-12-05 10:21:44] trial 26/60 benign: outcome rate_limit heal_ok= verify= 
+[2026-12-05 10:25:38] trial 27/60 scan: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:32:51] trial 28/60 benign: outcome no_action heal_ok= verify= 
+[2026-12-05 10:36:33] trial 29/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:40:14] trial 30/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:43:57] trial 31/60 beacon: outcome no_action heal_ok= verify= 
+[2026-12-05 10:50:50] trial 32/60 benign: outcome no_action heal_ok= verify= 
+[2026-12-05 10:54:36] trial 33/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 10:58:20] trial 34/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:02:14] trial 35/60 scan: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:05:58] trial 36/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:10:04] trial 37/60 scan-slow: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:13:52] trial 38/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:17:34] trial 39/60 beacon: outcome no_action heal_ok= verify= 
+[2026-12-05 11:21:17] trial 40/60 beacon: outcome no_action heal_ok= verify= 
+[2026-12-05 11:25:01] trial 41/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:28:52] trial 42/60 scan: outcome healed heal_ok=1 verify=verified 
+[2026-12-05 11:35:41] trial 43/60 benign: outcome rate_limit heal_ok= verify= 
+[2026-12-05 11:39:21] trial 44/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:43:03] trial 45/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:50:13] trial 46/60 benign: outcome rate_limit heal_ok= verify= 
+[2026-12-05 11:53:52] trial 47/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 11:57:32] trial 48/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 12:01:17] trial 49/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 12:05:13] trial 50/60 scan: outcome healed heal_ok=1 verify=verified 
+[2026-12-05 12:08:59] trial 51/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 12:12:42] trial 52/60 beacon: outcome rate_limit heal_ok= verify= 
+[2026-12-05 12:16:24] trial 53/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 12:20:07] trial 54/60 beacon: outcome no_action heal_ok= verify= 
+[2026-12-05 12:27:04] trial 55/60 benign: outcome no_action heal_ok= verify= 
+[2026-12-05 12:30:49] trial 56/60 bruteforce: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 12:34:31] trial 57/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 12:38:23] trial 58/60 dos: outcome healed heal_ok=1 verify=verified (traffic stopped at quarantine)
+[2026-12-05 12:42:19] trial 59/60 scan: outcome healed heal_ok=1 verify=verified 
+[2026-12-05 12:46:01] trial 60/60 beacon: outcome rate_limit heal_ok= verify= 
+[2026-12-05 12:46:01] E7 done: 60 trials
+[2026-12-05 12:46:09] stopped

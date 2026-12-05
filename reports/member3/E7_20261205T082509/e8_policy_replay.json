@@ -1,0 +1,254 @@
+{
+  "deployed (act r>=30, quarantine r>70)": {
+    "by_class": {
+      "beacon": {
+        "n": 10,
+        "acted": 0,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "benign": {
+        "n": 10,
+        "acted": 3,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "scan": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 15.2
+      },
+      "scan-slow": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 6,
+        "t_quar_median": 31.9
+      },
+      "bruteforce": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 3.4
+      },
+      "dos": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 3.0
+      }
+    },
+    "benign_rate_limits_per_h": 9.65,
+    "benign_quarantines_per_h": 0.0
+  },
+  "quarantine only (r>70)": {
+    "by_class": {
+      "beacon": {
+        "n": 10,
+        "acted": 0,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "benign": {
+        "n": 10,
+        "acted": 0,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "scan": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 15.2
+      },
+      "scan-slow": {
+        "n": 10,
+        "acted": 6,
+        "quarantined": 6,
+        "t_quar_median": 31.9
+      },
+      "bruteforce": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 3.4
+      },
+      "dos": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 3.0
+      }
+    },
+    "benign_rate_limits_per_h": 0.0,
+    "benign_quarantines_per_h": 0.0
+  },
+  "rate-limit only (r>=30)": {
+    "by_class": {
+      "beacon": {
+        "n": 10,
+        "acted": 0,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "benign": {
+        "n": 10,
+        "acted": 3,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "scan": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "scan-slow": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "bruteforce": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "dos": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      }
+    },
+    "benign_rate_limits_per_h": 9.65,
+    "benign_quarantines_per_h": 0.0
+  },
+  "strict (quarantine r>50)": {
+    "by_class": {
+      "beacon": {
+        "n": 10,
+        "acted": 0,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "benign": {
+        "n": 10,
+        "acted": 3,
+        "quarantined": 1,
+        "t_quar_median": 3.5
+      },
+      "scan": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 15.2
+      },
+      "scan-slow": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 17.5
+      },
+      "bruteforce": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 2.9
+      },
+      "dos": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 3.0
+      }
+    },
+    "benign_rate_limits_per_h": 9.65,
+    "benign_quarantines_per_h": 1.498
+  },
+  "2 consecutive windows (r>70)": {
+    "by_class": {
+      "beacon": {
+        "n": 10,
+        "acted": 0,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "benign": {
+        "n": 10,
+        "acted": 3,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "scan": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 9,
+        "t_quar_median": 20.0
+      },
+      "scan-slow": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "bruteforce": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "dos": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 10,
+        "t_quar_median": 8.0
+      }
+    },
+    "benign_rate_limits_per_h": 9.65,
+    "benign_quarantines_per_h": 0.0
+  },
+  "quarantine r>90": {
+    "by_class": {
+      "beacon": {
+        "n": 10,
+        "acted": 0,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "benign": {
+        "n": 10,
+        "acted": 3,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "scan": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "scan-slow": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 0,
+        "t_quar_median": null
+      },
+      "bruteforce": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 5,
+        "t_quar_median": 5.2
+      },
+      "dos": {
+        "n": 10,
+        "acted": 10,
+        "quarantined": 9,
+        "t_quar_median": 3.2
+      }
+    },
+    "benign_rate_limits_per_h": 9.65,
+    "benign_quarantines_per_h": 0.0
+  }
+}

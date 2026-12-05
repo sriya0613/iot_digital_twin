@@ -1,0 +1,1471 @@
+{
+  "trials": 60,
+  "by_class": {
+    "beacon": {
+      "n": 10,
+      "quarantined": 0,
+      "quarantined_ci95": [
+        0,
+        0.278
+      ],
+      "any_action": 6,
+      "any_action_ci95": [
+        0.313,
+        0.832
+      ],
+      "verified_heals": 0,
+      "outcomes": {
+        "rate_limit": 6,
+        "no_action": 4
+      },
+      "t_to_quarantine_s": {
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "restore_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "quarantine_to_release_s": {
+        "median": null,
+        "max": null
+      },
+      "attacker_reach_while_quarantined": "0/0"
+    },
+    "benign": {
+      "n": 10,
+      "quarantined": 0,
+      "quarantined_ci95": [
+        0,
+        0.278
+      ],
+      "any_action": 7,
+      "any_action_ci95": [
+        0.397,
+        0.892
+      ],
+      "verified_heals": 0,
+      "outcomes": {
+        "rate_limit": 7,
+        "no_action": 3
+      },
+      "t_to_quarantine_s": {
+        "median": null,
+        "p95": null,
+        "min": null,
+        "max": null
+      },
+      "restore_s": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "quarantine_to_release_s": {
+        "median": null,
+        "max": null
+      },
+      "attacker_reach_while_quarantined": "0/0"
+    },
+    "bruteforce": {
+      "n": 10,
+      "quarantined": 10,
+      "quarantined_ci95": [
+        0.722,
+        1
+      ],
+      "any_action": 10,
+      "any_action_ci95": [
+        0.722,
+        1
+      ],
+      "verified_heals": 10,
+      "outcomes": {
+        "healed": 10
+      },
+      "t_to_quarantine_s": {
+        "median": 3.4,
+        "p95": 5.8,
+        "min": 1.5,
+        "max": 6.0
+      },
+      "restore_s": {
+        "median": 68.3,
+        "min": 68.0,
+        "max": 68.6
+      },
+      "quarantine_to_release_s": {
+        "median": 70.2,
+        "max": 71.8
+      },
+      "attacker_reach_while_quarantined": "3/245"
+    },
+    "dos": {
+      "n": 10,
+      "quarantined": 10,
+      "quarantined_ci95": [
+        0.722,
+        1
+      ],
+      "any_action": 10,
+      "any_action_ci95": [
+        0.722,
+        1
+      ],
+      "verified_heals": 10,
+      "outcomes": {
+        "healed": 10
+      },
+      "t_to_quarantine_s": {
+        "median": 3.0,
+        "p95": 4.7,
+        "min": 0.3,
+        "max": 4.8
+      },
+      "restore_s": {
+        "median": 68.2,
+        "min": 67.7,
+        "max": 77.1
+      },
+      "quarantine_to_release_s": {
+        "median": 69.5,
+        "max": 77.1
+      },
+      "attacker_reach_while_quarantined": "2/255"
+    },
+    "scan": {
+      "n": 10,
+      "quarantined": 10,
+      "quarantined_ci95": [
+        0.722,
+        1
+      ],
+      "any_action": 10,
+      "any_action_ci95": [
+        0.722,
+        1
+      ],
+      "verified_heals": 10,
+      "outcomes": {
+        "healed": 10
+      },
+      "t_to_quarantine_s": {
+        "median": 15.2,
+        "p95": 17.0,
+        "min": 13.4,
+        "max": 17.4
+      },
+      "restore_s": {
+        "median": 68.2,
+        "min": 67.6,
+        "max": 70.5
+      },
+      "quarantine_to_release_s": {
+        "median": 70.5,
+        "max": 79.1
+      },
+      "attacker_reach_while_quarantined": "5/261"
+    },
+    "scan-slow": {
+      "n": 10,
+      "quarantined": 6,
+      "quarantined_ci95": [
+        0.313,
+        0.832
+      ],
+      "any_action": 10,
+      "any_action_ci95": [
+        0.722,
+        1
+      ],
+      "verified_heals": 6,
+      "outcomes": {
+        "rate_limit": 4,
+        "healed": 6
+      },
+      "t_to_quarantine_s": {
+        "median": 31.9,
+        "p95": 41.5,
+        "min": 21.7,
+        "max": 42.1
+      },
+      "restore_s": {
+        "median": 68.1,
+        "min": 67.8,
+        "max": 68.5
+      },
+      "quarantine_to_release_s": {
+        "median": 70.0,
+        "max": 70.7
+      },
+      "attacker_reach_while_quarantined": "1/151"
+    }
+  },
+  "rule_install_s": {
+    "median": 0.03,
+    "max": 0.167
+  },
+  "rows": [
+    {
+      "trial": 1,
+      "class": "beacon",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -23.6,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 42,
+        "rate_limit": 1
+      }
+    },
+    {
+      "trial": 2,
+      "class": "benign",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -22.5,
+      "t_to_first_alert_ge30": 7.9,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 76,
+        "rate_limit": 8
+      }
+    },
+    {
+      "trial": 3,
+      "class": "benign",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -26.5,
+      "t_to_first_alert_ge30": 4.2,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 74,
+        "rate_limit": 6
+      }
+    },
+    {
+      "trial": 4,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 14.9,
+      "t_to_first_action": -10.1,
+      "t_to_first_alert_ge30": 15.5,
+      "rule_install_s": 0.135,
+      "restore_s": 70.5,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 79.1,
+      "attacker_reach_while_quarantined": "1/29",
+      "actions": {
+        "observe": 11,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 33
+      }
+    },
+    {
+      "trial": 5,
+      "class": "benign",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -24.7,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 80,
+        "rate_limit": 4
+      }
+    },
+    {
+      "trial": 6,
+      "class": "benign",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -13.7,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 81,
+        "rate_limit": 2
+      }
+    },
+    {
+      "trial": 7,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 16.5,
+      "t_to_first_action": 1.5,
+      "t_to_first_alert_ge30": 2.0,
+      "rule_install_s": 0.025,
+      "restore_s": 68.6,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 72.9,
+      "attacker_reach_while_quarantined": "1/27",
+      "actions": {
+        "observe": 11,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 8,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 15.5,
+      "t_to_first_action": -14.5,
+      "t_to_first_alert_ge30": 0.8,
+      "rule_install_s": 0.025,
+      "restore_s": 68.6,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 72.1,
+      "attacker_reach_while_quarantined": "1/27",
+      "actions": {
+        "observe": 10,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 9,
+      "class": "scan-slow",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -25.6,
+      "t_to_first_alert_ge30": 19.9,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 30,
+        "rate_limit": 12
+      }
+    },
+    {
+      "trial": 10,
+      "class": "scan-slow",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 37.8,
+      "t_to_first_action": 17.8,
+      "t_to_first_alert_ge30": 18.1,
+      "rule_install_s": 0.023,
+      "restore_s": 67.8,
+      "verify": "verified",
+      "trigger_risk": 71,
+      "quarantine_to_release_s": 68.7,
+      "attacker_reach_while_quarantined": "0/24",
+      "actions": {
+        "observe": 13,
+        "rate_limit": 4,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 11,
+      "class": "beacon",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -21.8,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 40,
+        "rate_limit": 3
+      }
+    },
+    {
+      "trial": 12,
+      "class": "beacon",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -4.4,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 42,
+        "rate_limit": 1
+      }
+    },
+    {
+      "trial": 13,
+      "class": "scan-slow",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": 17.9,
+      "t_to_first_alert_ge30": 18.4,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 33,
+        "rate_limit": 9
+      }
+    },
+    {
+      "trial": 14,
+      "class": "beacon",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -8.7,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 41,
+        "rate_limit": 1
+      }
+    },
+    {
+      "trial": 15,
+      "class": "scan-slow",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -6.2,
+      "t_to_first_alert_ge30": 4.3,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 32,
+        "rate_limit": 10
+      }
+    },
+    {
+      "trial": 16,
+      "class": "scan-slow",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 42.1,
+      "t_to_first_action": 17.1,
+      "t_to_first_alert_ge30": 17.7,
+      "rule_install_s": 0.023,
+      "restore_s": 67.8,
+      "verify": "verified",
+      "trigger_risk": 71,
+      "quarantine_to_release_s": 70.6,
+      "attacker_reach_while_quarantined": "0/27",
+      "actions": {
+        "observe": 13,
+        "rate_limit": 5,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 17,
+      "class": "scan-slow",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 25.3,
+      "t_to_first_action": 15.3,
+      "t_to_first_alert_ge30": 15.6,
+      "rule_install_s": 0.023,
+      "restore_s": 68.5,
+      "verify": "verified",
+      "trigger_risk": 72,
+      "quarantine_to_release_s": 69.5,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 12,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 18,
+      "class": "scan-slow",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -8.7,
+      "t_to_first_alert_ge30": 1.6,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 30,
+        "rate_limit": 11
+      }
+    },
+    {
+      "trial": 19,
+      "class": "scan-slow",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 39.7,
+      "t_to_first_action": 14.7,
+      "t_to_first_alert_ge30": 15.1,
+      "rule_install_s": 0.024,
+      "restore_s": 68.2,
+      "verify": "verified",
+      "trigger_risk": 71,
+      "quarantine_to_release_s": 70.7,
+      "attacker_reach_while_quarantined": "1/24",
+      "actions": {
+        "observe": 12,
+        "rate_limit": 5,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 20,
+      "class": "scan-slow",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 21.7,
+      "t_to_first_action": -13.3,
+      "t_to_first_alert_ge30": 2.3,
+      "rule_install_s": 0.023,
+      "restore_s": 68.0,
+      "verify": "verified",
+      "trigger_risk": 71,
+      "quarantine_to_release_s": 67.2,
+      "attacker_reach_while_quarantined": "0/24",
+      "actions": {
+        "observe": 9,
+        "rate_limit": 4,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 21,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 2.7,
+      "t_to_first_action": -17.3,
+      "t_to_first_alert_ge30": 3.3,
+      "rule_install_s": 0.029,
+      "restore_s": 68.6,
+      "verify": "verified",
+      "trigger_risk": 89,
+      "quarantine_to_release_s": 70.8,
+      "attacker_reach_while_quarantined": "0/24",
+      "actions": {
+        "observe": 8,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 22,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 5.2,
+      "t_to_first_action": -19.8,
+      "t_to_first_alert_ge30": 5.8,
+      "rule_install_s": 0.031,
+      "restore_s": 68.6,
+      "verify": "verified",
+      "trigger_risk": 91,
+      "quarantine_to_release_s": 69.7,
+      "attacker_reach_while_quarantined": "0/24",
+      "actions": {
+        "observe": 8,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 23,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 1.5,
+      "t_to_first_action": -18.5,
+      "t_to_first_alert_ge30": 2.0,
+      "rule_install_s": 0.025,
+      "restore_s": 68.1,
+      "verify": "verified",
+      "trigger_risk": 76,
+      "quarantine_to_release_s": 69.7,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 6,
+        "rate_limit": 3,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 24,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 14.7,
+      "t_to_first_action": -20.3,
+      "t_to_first_alert_ge30": 15.6,
+      "rule_install_s": 0.043,
+      "restore_s": 67.8,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 70.4,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 8,
+        "rate_limit": 4,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 25,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 15.6,
+      "t_to_first_action": 0.6,
+      "t_to_first_alert_ge30": 0.9,
+      "rule_install_s": 0.021,
+      "restore_s": 68.1,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 69.5,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 11,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 26,
+      "class": "benign",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -25.2,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 78,
+        "rate_limit": 3
+      }
+    },
+    {
+      "trial": 27,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 15.0,
+      "t_to_first_action": -25.0,
+      "t_to_first_alert_ge30": 15.7,
+      "rule_install_s": 0.061,
+      "restore_s": 67.9,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 71.1,
+      "attacker_reach_while_quarantined": "0/26",
+      "actions": {
+        "observe": 11,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 28,
+      "class": "benign",
+      "outcome": "no_action",
+      "contained": false,
+      "rate_limited": false,
+      "t_to_quarantine": null,
+      "t_to_first_action": null,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 85
+      }
+    },
+    {
+      "trial": 29,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": false,
+      "t_to_quarantine": 2.7,
+      "t_to_first_action": 2.7,
+      "t_to_first_alert_ge30": 3.1,
+      "rule_install_s": 0.029,
+      "restore_s": 68.0,
+      "verify": "verified",
+      "trigger_risk": 89,
+      "quarantine_to_release_s": 70.2,
+      "attacker_reach_while_quarantined": "1/25",
+      "actions": {
+        "observe": 10,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 30,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 1.9,
+      "t_to_first_action": -13.1,
+      "t_to_first_alert_ge30": 3.1,
+      "rule_install_s": 0.047,
+      "restore_s": 68.0,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 70.7,
+      "attacker_reach_while_quarantined": "1/25",
+      "actions": {
+        "observe": 9,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 31,
+      "class": "beacon",
+      "outcome": "no_action",
+      "contained": false,
+      "rate_limited": false,
+      "t_to_quarantine": null,
+      "t_to_first_action": null,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 43
+      }
+    },
+    {
+      "trial": 32,
+      "class": "benign",
+      "outcome": "no_action",
+      "contained": false,
+      "rate_limited": false,
+      "t_to_quarantine": null,
+      "t_to_first_action": null,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 81
+      }
+    },
+    {
+      "trial": 33,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": false,
+      "t_to_quarantine": 4.6,
+      "t_to_first_action": 4.6,
+      "t_to_first_alert_ge30": 6.3,
+      "rule_install_s": 0.097,
+      "restore_s": 68.4,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 70.5,
+      "attacker_reach_while_quarantined": "0/27",
+      "actions": {
+        "observe": 10,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 34,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": false,
+      "t_to_quarantine": 3.6,
+      "t_to_first_action": 3.6,
+      "t_to_first_alert_ge30": 5.2,
+      "rule_install_s": 0.079,
+      "restore_s": 67.7,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 67.9,
+      "attacker_reach_while_quarantined": "1/26",
+      "actions": {
+        "observe": 10,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 35,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 14.1,
+      "t_to_first_action": -15.9,
+      "t_to_first_alert_ge30": 14.9,
+      "rule_install_s": 0.06,
+      "restore_s": 67.6,
+      "verify": "verified",
+      "trigger_risk": 81,
+      "quarantine_to_release_s": 69.5,
+      "attacker_reach_while_quarantined": "1/25",
+      "actions": {
+        "observe": 10,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 36,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 5.2,
+      "t_to_first_action": -9.8,
+      "t_to_first_alert_ge30": 5.7,
+      "rule_install_s": 0.024,
+      "restore_s": 68.1,
+      "verify": "verified",
+      "trigger_risk": 91,
+      "quarantine_to_release_s": 70.1,
+      "attacker_reach_while_quarantined": "0/24",
+      "actions": {
+        "observe": 9,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 37,
+      "class": "scan-slow",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 26.0,
+      "t_to_first_action": -19.0,
+      "t_to_first_alert_ge30": 1.5,
+      "rule_install_s": 0.025,
+      "restore_s": 68.4,
+      "verify": "verified",
+      "trigger_risk": 72,
+      "quarantine_to_release_s": 70.5,
+      "attacker_reach_while_quarantined": "0/27",
+      "actions": {
+        "observe": 9,
+        "rate_limit": 5,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 38,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 0.3,
+      "t_to_first_action": -14.7,
+      "t_to_first_alert_ge30": 0.8,
+      "rule_install_s": 0.054,
+      "restore_s": 77.1,
+      "verify": "verified",
+      "trigger_risk": 81,
+      "quarantine_to_release_s": 77.1,
+      "attacker_reach_while_quarantined": "0/26",
+      "actions": {
+        "observe": 8,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 34
+      }
+    },
+    {
+      "trial": 39,
+      "class": "beacon",
+      "outcome": "no_action",
+      "contained": false,
+      "rate_limited": false,
+      "t_to_quarantine": null,
+      "t_to_first_action": null,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 43
+      }
+    },
+    {
+      "trial": 40,
+      "class": "beacon",
+      "outcome": "no_action",
+      "contained": false,
+      "rate_limited": false,
+      "t_to_quarantine": null,
+      "t_to_first_action": null,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 43
+      }
+    },
+    {
+      "trial": 41,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 3.4,
+      "t_to_first_action": -21.6,
+      "t_to_first_alert_ge30": 5.7,
+      "rule_install_s": 0.103,
+      "restore_s": 68.3,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 69.5,
+      "attacker_reach_while_quarantined": "0/26",
+      "actions": {
+        "observe": 9,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 42,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 13.4,
+      "t_to_first_action": 3.4,
+      "t_to_first_alert_ge30": 4.0,
+      "rule_install_s": 0.061,
+      "restore_s": 67.7,
+      "verify": "verified",
+      "trigger_risk": 80,
+      "quarantine_to_release_s": 67.5,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 11,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 43,
+      "class": "benign",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -2.6,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 79,
+        "rate_limit": 1
+      }
+    },
+    {
+      "trial": 44,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": false,
+      "t_to_quarantine": 3.6,
+      "t_to_first_action": 3.6,
+      "t_to_first_alert_ge30": 4.2,
+      "rule_install_s": 0.033,
+      "restore_s": 68.3,
+      "verify": "verified",
+      "trigger_risk": 91,
+      "quarantine_to_release_s": 69.5,
+      "attacker_reach_while_quarantined": "0/23",
+      "actions": {
+        "observe": 10,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 45,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 3.2,
+      "t_to_first_action": -11.8,
+      "t_to_first_alert_ge30": 3.7,
+      "rule_install_s": 0.031,
+      "restore_s": 68.3,
+      "verify": "verified",
+      "trigger_risk": 89,
+      "quarantine_to_release_s": 69.1,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 8,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 46,
+      "class": "benign",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -17.7,
+      "t_to_first_alert_ge30": 117.9,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 81,
+        "rate_limit": 4
+      }
+    },
+    {
+      "trial": 47,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 1.5,
+      "t_to_first_action": -13.5,
+      "t_to_first_alert_ge30": 1.9,
+      "rule_install_s": 0.03,
+      "restore_s": 68.5,
+      "verify": "verified",
+      "trigger_risk": 77,
+      "quarantine_to_release_s": 71.8,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 7,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 48,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 1.8,
+      "t_to_first_action": -13.2,
+      "t_to_first_alert_ge30": 2.8,
+      "rule_install_s": 0.057,
+      "restore_s": 68.0,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 68.7,
+      "attacker_reach_while_quarantined": "0/21",
+      "actions": {
+        "observe": 8,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 49,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 2.8,
+      "t_to_first_action": -12.2,
+      "t_to_first_alert_ge30": 4.0,
+      "rule_install_s": 0.056,
+      "restore_s": 73.5,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 73.7,
+      "attacker_reach_while_quarantined": "0/27",
+      "actions": {
+        "observe": 9,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 33
+      }
+    },
+    {
+      "trial": 50,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 17.4,
+      "t_to_first_action": -7.6,
+      "t_to_first_alert_ge30": 18.7,
+      "rule_install_s": 0.025,
+      "restore_s": 69.5,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 70.6,
+      "attacker_reach_while_quarantined": "1/26",
+      "actions": {
+        "observe": 12,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 51,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 6.0,
+      "t_to_first_action": -9.0,
+      "t_to_first_alert_ge30": 1.4,
+      "rule_install_s": 0.026,
+      "restore_s": 68.4,
+      "verify": "verified",
+      "trigger_risk": 91,
+      "quarantine_to_release_s": 71.8,
+      "attacker_reach_while_quarantined": "1/25",
+      "actions": {
+        "observe": 7,
+        "rate_limit": 3,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 52,
+      "class": "beacon",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -24.8,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 40,
+        "rate_limit": 3
+      }
+    },
+    {
+      "trial": 53,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": false,
+      "t_to_quarantine": 2.5,
+      "t_to_first_action": 2.5,
+      "t_to_first_alert_ge30": 3.6,
+      "rule_install_s": 0.065,
+      "restore_s": 67.8,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 69.4,
+      "attacker_reach_while_quarantined": "0/26",
+      "actions": {
+        "observe": 10,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 54,
+      "class": "beacon",
+      "outcome": "no_action",
+      "contained": false,
+      "rate_limited": false,
+      "t_to_quarantine": null,
+      "t_to_first_action": null,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 43
+      }
+    },
+    {
+      "trial": 55,
+      "class": "benign",
+      "outcome": "no_action",
+      "contained": false,
+      "rate_limited": false,
+      "t_to_quarantine": null,
+      "t_to_first_action": null,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 82
+      }
+    },
+    {
+      "trial": 56,
+      "class": "bruteforce",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": false,
+      "t_to_quarantine": 5.6,
+      "t_to_first_action": 5.6,
+      "t_to_first_alert_ge30": 6.3,
+      "rule_install_s": 0.026,
+      "restore_s": 68.4,
+      "verify": "verified",
+      "trigger_risk": 91,
+      "quarantine_to_release_s": 71.5,
+      "attacker_reach_while_quarantined": "1/25",
+      "actions": {
+        "observe": 10,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 57,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 4.8,
+      "t_to_first_action": -20.2,
+      "t_to_first_alert_ge30": 6.9,
+      "rule_install_s": 0.129,
+      "restore_s": 67.7,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 65.4,
+      "attacker_reach_while_quarantined": "0/25",
+      "actions": {
+        "observe": 9,
+        "rate_limit": 1,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 58,
+      "class": "dos",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 3.2,
+      "t_to_first_action": -11.8,
+      "t_to_first_alert_ge30": 4.8,
+      "rule_install_s": 0.167,
+      "restore_s": 68.5,
+      "verify": "verified",
+      "trigger_risk": 97,
+      "quarantine_to_release_s": 68.4,
+      "attacker_reach_while_quarantined": "0/26",
+      "actions": {
+        "observe": 6,
+        "rate_limit": 6,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 59,
+      "class": "scan",
+      "outcome": "healed",
+      "contained": true,
+      "rate_limited": true,
+      "t_to_quarantine": 16.5,
+      "t_to_first_action": -18.5,
+      "t_to_first_alert_ge30": 2.1,
+      "rule_install_s": 0.024,
+      "restore_s": 68.4,
+      "verify": "verified",
+      "trigger_risk": 82,
+      "quarantine_to_release_s": 69.3,
+      "attacker_reach_while_quarantined": "0/26",
+      "actions": {
+        "observe": 10,
+        "rate_limit": 2,
+        "quarantine": 1,
+        "ignored": 32
+      }
+    },
+    {
+      "trial": 60,
+      "class": "beacon",
+      "outcome": "rate_limit",
+      "contained": false,
+      "rate_limited": true,
+      "t_to_quarantine": null,
+      "t_to_first_action": -24.4,
+      "t_to_first_alert_ge30": null,
+      "rule_install_s": null,
+      "restore_s": null,
+      "verify": null,
+      "trigger_risk": null,
+      "quarantine_to_release_s": null,
+      "attacker_reach_while_quarantined": "0/0",
+      "actions": {
+        "observe": 42,
+        "rate_limit": 1
+      }
+    }
+  ]
+}
