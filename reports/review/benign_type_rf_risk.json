@@ -1,0 +1,70 @@
+{
+ "benign_flag_by_type": {
+  "idle": {
+   "windows": 72,
+   "flagged_label": 0.958,
+   "r_ge30": 0.181
+  },
+  "http": {
+   "windows": 515,
+   "flagged_label": 0.027,
+   "r_ge30": 0.014
+  },
+  "ping": {
+   "windows": 37,
+   "flagged_label": 0.0,
+   "r_ge30": 0.0
+  },
+  "burst": {
+   "windows": 75,
+   "flagged_label": 0.813,
+   "r_ge30": 0.04
+  }
+ },
+ "risk_bands_rf_vs_fusion": {
+  "deployed fusion": {
+   "beacon": {
+    "ge30": 0.109,
+    "gt70": 0.0
+   },
+   "benign": {
+    "ge30": 0.033,
+    "gt70": 0.0
+   },
+   "bruteforce": {
+    "ge30": 1.0,
+    "gt70": 1.0
+   },
+   "dos": {
+    "ge30": 1.0,
+    "gt70": 1.0
+   },
+   "scan": {
+    "ge30": 0.776,
+    "gt70": 0.551
+   }
+  },
+  "random forest": {
+   "beacon": {
+    "ge30": 0.534,
+    "gt70": 0.014
+   },
+   "benign": {
+    "ge30": 0.156,
+    "gt70": 0.0
+   },
+   "bruteforce": {
+    "ge30": 1.0,
+    "gt70": 1.0
+   },
+   "dos": {
+    "ge30": 1.0,
+    "gt70": 1.0
+   },
+   "scan": {
+    "ge30": 0.939,
+    "gt70": 0.612
+   }
+  }
+ }
+}
