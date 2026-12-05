@@ -1,0 +1,26 @@
+{
+ "test": {
+  "0-5 min": {
+   "windows": 180,
+   "flagged": 0.4,
+   "r_ge30": 0.072
+  },
+  "5-10 min": {
+   "windows": 79,
+   "flagged": 0.772,
+   "r_ge30": 0.038
+  }
+ },
+ "val": {
+  "0-5 min": {
+   "windows": 180,
+   "flagged": 0.389,
+   "r_ge30": 0.028
+  },
+  "5-10 min": {
+   "windows": 83,
+   "flagged": 0.735,
+   "r_ge30": 0.072
+  }
+ }
+}
