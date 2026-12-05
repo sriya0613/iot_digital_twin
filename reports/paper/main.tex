@@ -58,22 +58,16 @@ IoT routers run long-lived, rarely patched firmware, yet few defences connect in
 \end{abstract}
 
 \begin{IEEEkeywords}
-Internet of Things, digital twin, firmware re-hosting, self-healing, software-defined networking, intrusion detection, intrusion response
+Internet of Things, digital twin, firmware re-hosting, self-healing, software-defined networking, intrusion response
 \end{IEEEkeywords}
 
 \section{Introduction}
-IoT devices such as home routers run long-lived firmware that is rarely patched; Mirai compromised hundreds of thousands of them with default credentials~\cite{mirai}, and such weaknesses are widespread across vendors~\cite{costin}. Learned intrusion detectors for IoT report high detection rates~\cite{nbaiot,kitsune}; recovery systems return compromised devices to a trusted state through hardware trust anchors~\cite{cider,lazarus,healed}; and emulated firmware has been used as a digital twin for detection~\cite{cheng}. We integrate these steps on re-hosted firmware and measure them together: a graded response driven by the detector's risk score, restoration to a registered baseline disk image, verification before release, and explicit handling of failed checks, failed restorations and repeated restorations. By \emph{verified} recovery we mean that the twin was restored from a fresh copy of the digest-registered baseline image, answered ping and HTTP while still isolated, and then produced three windows below the reinfection threshold; this is a behavioural check, not an integrity attestation of the running device.
+IoT devices such as home routers run long-lived firmware that is rarely patched; Mirai compromised hundreds of thousands of them~\cite{mirai}, and such weaknesses are widespread~\cite{costin}. Learned IoT intrusion detectors stop at an alert~\cite{nbaiot,kitsune}, recovery systems rely on hardware trust anchors~\cite{cider,lazarus,healed}, and emulated firmware has served as a digital twin for detection~\cite{cheng}. We integrate detection, graded containment, restoration and verification on re-hosted firmware and measure the loop as a whole, including how the response itself fails. Re-hosting~\cite{firmadyne,firmae} makes this practical: the unmodified firmware runs in an emulator (the \emph{twin}, an emulated copy rather than a replica synchronised with a device), every trial starts from the same baseline, real attack tools run in isolation, and faults such as a corrupt image can be injected. By \emph{verified} recovery we mean that the twin was restored from a fresh copy of a digest-registered baseline image, answered ping and HTTP while still isolated, and then produced three windows below a reinfection threshold; this is a behavioural check, not an integrity attestation.
 
-Firmware re-hosting~\cite{firmadyne,firmae} makes such measurements practical. The unmodified firmware runs in an emulator, the \emph{twin}, which is an emulated copy rather than a replica synchronised with a physical device. Every trial starts from the same baseline, real attack tools can be used in isolation, and faults that are hard to reproduce on hardware, such as a corrupt image or a frozen device, can be injected during restoration. Our network attacks act on the device from outside; to test whether restoration removes on-device persistence, we separately plant persistent changes offline on the stopped twin's disk.
-
-We ask: \emph{RQ1}, how well does the detector generalise to unseen recording sessions? \emph{RQ2}, how effectively and quickly does the response contain attacks, restore the twin and verify it before release? \emph{RQ3}, how robust is the response to quarantine-bypass attempts, controller failure, restoration faults and re-attacks? Our contributions are: (1) a graded detection-to-recovery loop for re-hosted router firmware with read-back of every switch rule, verification of the restored twin while isolated, and escalation of failures; (2) a live and adversarial evaluation of this response, including attack variants absent from training, a 12-hour benign run, re-attacks under two grace-period designs, an IP-based source-blocking baseline, planted persistent changes, spoofing, controller failure, restoration faults and overhead, together with four failure modes of the response itself that these tests exposed; (3) an offline replay showing that a two-window entry rule removes most benign rate-limiting, the system's main operational cost; and (4) a session-held-out evaluation of the detector, a supporting component, with operating points, confidence intervals, baselines at a common false-positive rate, ablations and a label-quality analysis, which shows that it is no better than simple baselines.
+We ask how effectively the response contains attacks and restores and verifies the twin (RQ1), how robust it is to bypass attempts, controller failure, restoration faults and re-attacks (RQ2), and how well the detector generalises to unseen sessions (RQ3). Our contributions are: (1) a graded detection-to-recovery loop for re-hosted router firmware with rule read-back, verification while isolated and escalation of failures; (2) a live and adversarial evaluation of the response, including unseen attack variants, a 12-hour benign run, re-attacks under two grace-period designs, an IP-based source-blocking baseline, spoofing, controller failure and restoration faults, which exposed four failure modes of the response itself; (3) a replay showing that a two-window entry rule removes most benign rate-limiting; and (4) a session-held-out evaluation of the detector, which is no better than simple baselines.
 
 \section{Related Work}
-\textbf{Firmware emulation and twins.} Firmadyne~\cite{firmadyne} and FirmAE~\cite{firmae} re-host Linux firmware under QEMU for vulnerability discovery; we use FirmAE for a long-running twin that is monitored, contained and restored. Closest to our work, Cheng et al.~\cite{cheng} build Firmadyne twins of DVRs, cameras and routers, classify system-call and network features, turn detected payloads into IDS rules and reboot device and twin to keep them in sync; they do not quarantine, roll back or verify recovery, and their 70/30 and 10-fold splits are not grouped by recording session. Emulated firmware also underlies IoT honeypots: IoTPOT~\cite{iotpot} emulates the Telnet services of many devices, and Honware~\cite{honware} runs extracted CPE and IoT firmware under QEMU to capture zero-day attacks; both observe attacks rather than respond to them. Eckhart and Ekelhart~\cite{eckhart} proposed digital twins as safe security test environments, and Singh et al.~\cite{singh} use a twin of a software-defined IoT network for anomaly detection and to test SDN reconfigurations, healing the network configuration rather than a device's firmware state.
-
-\textbf{Detection and enforcement.} N-BaIoT~\cite{nbaiot} and Kitsune~\cite{kitsune} detect IoT attacks with autoencoders but stop at an alert, and closed-world evaluations often overstate deployed performance~\cite{sommer}. Splitting correlated windows of one recording across training and test is a common pitfall~\cite{arp}, and labelling errors can hide per-class differences behind high aggregate scores~\cite{engelen}; we therefore hold out whole sessions and report per-class results. IoT Sentinel~\cite{sentinel} restricts vulnerable device types at the network level based on device identity rather than behaviour. SDN controllers such as Ryu~\cite{ryu} on Open vSwitch~\cite{ovs} install blocking rules within milliseconds, and autonomic computing~\cite{kephart} frames self-healing as a property of self-managing systems. SDN has been used to secure IoT devices directly: an SDN gateway that monitors and blocks per-device flows~\cite{bull}, and IoT-IDM~\cite{nobakht}, which classifies a registered device's traffic and installs OpenFlow rules to block or quarantine an attacker; neither restores or verifies the device. Public IoT intrusion datasets such as Bot-IoT~\cite{botiot} and TON\_IoT~\cite{toniot} provide network (and, for TON\_IoT, telemetry) records but no system-call or emulator-side measurements of the attacked firmware, so we could not evaluate our monitors on them and instead recorded our own sessions.
-
-\textbf{Recovery of compromised devices.} CIDER~\cite{cider} forces compromised devices to reset and install patched firmware, Lazarus~\cite{lazarus} recovers low-end devices through a small trusted recovery base, and HEALED~\cite{healed} combines attestation with disinfection. These systems rely on hardware trust anchors and show removal of a compromise; ours relies on a trusted host and a registered baseline image, uses detection to decide when to recover, and shows removal of planted persistent changes rather than of an exploit. Table~\ref{tab:related} summarises the comparison.
+Firmadyne~\cite{firmadyne} and FirmAE~\cite{firmae} re-host firmware for vulnerability discovery, and IoTPOT~\cite{iotpot} and Honware~\cite{honware} use emulated firmware as honeypots; all observe rather than respond. Cheng et al.~\cite{cheng} build firmware twins, classify system-call and network features and derive IDS rules, but do not quarantine, roll back or verify, and their splits are not grouped by session. Singh et al.~\cite{singh} heal the configuration of a software-defined IoT network rather than device state. SDN gateways~\cite{bull}, IoT-IDM~\cite{nobakht} and IoT Sentinel~\cite{sentinel} block or restrict devices with OpenFlow rules but do not restore them. CIDER~\cite{cider}, Lazarus~\cite{lazarus} and HEALED~\cite{healed} recover devices through hardware trust anchors and attestation; we rely on a trusted host and a registered image and use detection to decide when to recover. Splitting correlated windows across training and test inflates results~\cite{arp,sommer}, so we hold out whole sessions. Public IoT datasets such as Bot-IoT~\cite{botiot} and TON\_IoT~\cite{toniot} lack system-call and emulator-side data, so we recorded our own. Table~\ref{tab:related} summarises the comparison.
 
 \begin{table}[!t]
 \centering
@@ -100,49 +94,29 @@ This work & \cmark & \cmark & \cmark & \cmark & \cmark & planted\\
 \end{tabular}}
 \end{table}
 
-\section{System Architecture}
+\section{System Design}
 \label{sec:arch}
-The system has four components (Fig.~\ref{fig:arch}). The \emph{testbed} hosts the twin, the SDN-controlled network and the restoration mechanism. The \emph{monitor} receives mirrored traffic and extracts one feature vector per 5-s window. The \emph{detector} turns each vector into a JSON alert with a risk score. The \emph{response engine} applies the policy, enforces containment through the Ryu REST API, restores and verifies the twin, and escalates failures; decisions are logged to a database and dashboard. A liveness watchdog can also trigger restoration but was disabled in all experiments, so every reported restoration was initiated by the response engine.
+The system (Fig.~\ref{fig:arch}) has a testbed, a monitor, a detector and a response engine that logs decisions to a database and dashboard. \textbf{Threat model.} The adversary controls a host on the device's LAN and can scan, flood, brute-force the login, send periodic requests, spoof MAC/IP addresses or ARP to bypass a quarantine, and return after a restoration. The host, baseline image, controller and monitoring pipeline are trusted, but controller availability is not assumed; host compromise, payload inspection and evasive attackers are out of scope. Restoration does not patch the firmware, and automatic containment can itself be abused to cause downtime.
 
-\textbf{Threat model.} The adversary controls a host on the device's local network and can scan ports, flood the web server, brute-force the login, send periodic HTTP requests, attempt to bypass a quarantine by spoofing MAC/IP addresses or sending ARP, and return after a restoration. The host, baseline image, controller software and monitoring pipeline are trusted; controller availability is not assumed. Host or hypervisor compromise, payload inspection and attackers that adapt their traffic to evade the detector are out of scope. A matching hash shows that the stored baseline is unchanged, not that it is free of vulnerabilities, so restoration does not patch the firmware. The controller API and dashboard listen only on the host's loopback interface. Because containment is automatic, an attacker can also use it to make the device unavailable (Section~\ref{sec:discussion}).
-
-\begin{figure*}[t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.75\textwidth]{batchnumber_1.jpeg}
-\caption{System architecture: testbed (re-hosted firmware twin and SDN network), monitor, hybrid detector, and response engine with threat database and dashboard.}
+\includegraphics[width=\columnwidth]{batchnumber_1.jpeg}
+\caption{System architecture: re-hosted firmware twin on an SDN bridge, monitors, hybrid detector and response engine.}
 \label{fig:arch}
-\end{figure*}
+\end{figure}
 
-\section{Twin, Network and Restoration}
-\label{sec:testbed}
-The DIR-868L firmware (version 2.05b02) was unpacked with Binwalk and re-hosted unmodified with FirmAE~\cite{firmae} on \texttt{qemu-system-arm}; the twin serves the vendor web interface and advertises HNAP and mDNS. Its tap interface is attached to an Open vSwitch bridge controlled by Ryu over OpenFlow~1.3, with the twin's port as a VLAN-1 trunk because the firmware tags LAN frames. The bridge connects the host, an attacker namespace (\texttt{atk}) with no route beyond the bridge, a benign client namespace (\texttt{cli}) and a mirror port. The bridge runs in OpenFlow \emph{secure} fail mode, so installed rules persist if the controller stops; in the default standalone mode, the switch discarded the quarantine rules about 12\,s after the controller stopped (Section~\ref{sec:results}).
+\textbf{Twin and network.} The DIR-868L firmware (2.05b02) runs unmodified under FirmAE~\cite{firmae} on \texttt{qemu-system-arm}. Its tap joins an Open vSwitch bridge~\cite{ovs} controlled by Ryu~\cite{ryu} over OpenFlow~1.3, together with the host, an attacker namespace (\texttt{atk}) with no route beyond the bridge, a benign client namespace (\texttt{cli}) and a mirror port. The bridge runs in \emph{secure} fail mode, so rules persist if the controller stops. \textbf{Restoration} stops the emulator, replaces the disk with a fresh copy of the baseline image $D_0$ (registered by SHA-256), boots through FirmAE and reports success when the twin answers through the bridge; a failed boot is retried once. QEMU snapshots skip FirmAE's network set-up, so we restore the disk.
 
-\textbf{Restoration.} Let $D_0$ be the disk image of a freshly booted twin, registered by its SHA-256 digest. Restoration stops the emulator (discarding memory state), copies $D_0$ to a temporary file and renames it over the live image, boots through FirmAE so that its network set-up runs, re-attaches the tap, and reports success only when the twin answers through the bridge. One restoration runs at a time, and a failed boot is retried once; on the 8\,GB VM used for the live experiments, a restoration took a median of 68\,s. QEMU snapshot reversion takes about 1\,s but skips FirmAE's network set-up and leaves the twin unreachable, so we restore the disk instead. Each restoration records whether the disk file received a new inode, i.e., was replaced by a fresh copy. Restoration also changes the twin's switch port and gives the host's interface a new MAC address, so containment identifies the twin by its MAC address and the host by its switch port.
+\textbf{Monitoring.} Each 5-s window yields 45 features scaled to $[0,1]$: 28 network features from the mirror port, 11 system-call features from the kernel-hook log of FirmAE's instrumented kernel, and 6 features of a host-side power proxy computed from the emulator's CPU, I/O, network and page-fault rates (not a device measurement). Windows are labelled from a manifest of benign, attack and restoration phases; feature, proxy and labelling definitions are in the repository.
 
-\section{Behavioural Monitoring}
-\label{sec:monitor}
-Each non-overlapping 5-s window $k$ yields $\mathbf{x}_k \in [0,1]^{45}$ from three monitors. The \emph{network monitor} (28 features, on the mirror port) computes packet, byte, size, timing, protocol-flag, port and per-service statistics. The \emph{system-call monitor} (11 features) summarises the kernel-hook lines that FirmAE's instrumented kernel writes to the serial log (counts, rate, entropy, call-type shares, program launches and processes). The \emph{energy monitor} (6 features) samples the emulator process once per second and computes a host-side power proxy, not a device measurement, as a weighted sum of a constant, the emulator's CPU utilisation, its read/write system calls, the mirrored network bytes and its page faults per second, with approximate weights for a small router SoC that were not validated against hardware; its features therefore depend on the host as well as the twin. Features are min--max scaled with bounds fitted on all windows of the training sessions and clipped to $[0,1]$; six features are constant in the labelled windows and scale to fixed values. Labels come from a run manifest of benign, attack and restoration phases on the host clock, assigned to windows by overlap with priority for attack and restoration phases; only benign and attack windows are used for training and evaluation. The exact feature definitions, energy weights and labelling rules are in the repository.
-
-\section{Hybrid Detector}
-\label{sec:detector}
-\textbf{Confidence.} An XGBoost classifier~\cite{xgboost} (150 trees, depth 2, learning rate 0.1, 30\% feature sampling, class-weighted) and a logistic model trained by SGD (learning rate 0.05, $L_2$ weight $10^{-4}$, 200 passes) output attack probabilities fused as $c = 0.6\,p_{\text{xgb}} + 0.4\,p_{\text{sgd}}$. A window is labelled malicious when $c$ reaches a threshold chosen on the validation sessions (0.15, best MCC); the response, however, acts on the risk score $r$ below. Both models are trained with \emph{scan augmentation}: each attack window is copied with its nine volume features scaled to up to eight smaller packet counts and its three port-count features scaled by 1.0, 0.3 and 0.1 (up to 24 copies), other features unchanged, so that small scans are not missed. The SGD model supports online updates, which were disabled in all experiments; the model evaluated offline is the model deployed live.
-
-\textbf{Anomaly.} An autoencoder (45--15--45, ReLU) trained on benign windows gives the reconstruction error $e(\mathbf{x}) = \tfrac{1}{45}\lVert \mathbf{x} - g(h(\mathbf{x})) \rVert_2^2$, divided by the 99th percentile of the benign training error and clipped to an anomaly score $a \in [0,1]$.
-
-\textbf{Class, severity and risk.} When $c \ge 0.15$, a multi-class XGBoost head (200 trees, depth 3) trained on attack windows assigns a type $k \in$ \{scan, bruteforce, dos, beacon\} with severity $v_k$ of 0.4, 0.7, 0.9 and 0.5; otherwise $v_k = 0$. Because the head only knows attack classes, it assigns one even to windows that are benign in the ground truth. The five features with the largest SHAP values~\cite{shap} are attached to each alert. The risk score is
+\textbf{Detector.} An XGBoost classifier~\cite{xgboost} and an SGD-trained logistic model, both trained with scan augmentation, are fused into an attack confidence $c = 0.6\,p_{\text{xgb}} + 0.4\,p_{\text{sgd}}$; an autoencoder trained on benign windows gives an anomaly score $a \in [0,1]$; and, when $c \ge 0.15$, a multi-class head assigns scan, brute force, DoS or beacon with severity $v$ of 0.4, 0.7, 0.9 or 0.5 ($v=0$ otherwise). The risk is
 \begin{equation}
-r = 100\,\big(0.5\,c + 0.2\,a + 0.3\,v_k\,c\big) \in [0,97].
+r = 100\,(0.5\,c + 0.2\,a + 0.3\,v\,c) \in [0,97],
 \label{eq:risk}
 \end{equation}
-Severity only raises the risk when the classifier is confident, and the anomaly term alone adds at most 20.
+and SHAP~\cite{shap} attributions are attached to each alert. Online updates were disabled in all experiments.
 
-\section{Graded Response and Verified Restoration}
-\label{sec:moduled}
-\textbf{Policy.} Each alert is mapped to observe ($r<30$), rate-limit ($30 \le r \le \theta$) or quarantine and restore ($r>\theta$), with $\theta = 70$, or 50 for 1\,h after an escalation. From~\eqref{eq:risk}, a window with $c<0.15$ scores below 27.5 and is only observed. With $c=a=1$ attacks score 82--97; with $a=0$, scans (at most 62) and beacons (65) cannot be quarantined, brute force needs $c>0.986$ and DoS $c>0.91$, so quarantine depends strongly on the anomaly term. The fusion weights, risk weights and bands were set by design. A rate-limit is lifted at the first window outside its band; after 120\,s an operator is notified. The stricter post-escalation threshold and the hold on a third restoration (below) were exercised only by unit tests, not in live experiments.
-
-\textbf{Containment.} On our bridge, quarantine installs 12 OpenFlow rules: drops for all traffic to and from the twin's MAC; narrow IP and ARP allow rules between the twin and the host, matched by switch port and address; drops for other ARP about the twin; and anti-spoofing drops for the twin's MAC on any other port. Rate-limiting attaches a 1000\,kbit/s meter. After every change, each rule's priority, match and actions are read back and compared with what was sent. If the controller is unreachable, isolation is tried three times, an operator is notified, and it is retried on every later alert.
-
-\textbf{Restoration and checks.} While the twin is still isolated, a verifier checks that the stored baseline matches its digest, that the disk was replaced by a fresh copy, and that the twin answers ping and HTTP. Any failed check, a failed restoration or a third restoration within 10\,min re-isolates the twin and holds it for an operator. Alerts are ignored from the start of a restoration until $G = 90$\,s after it ends, because boot traffic is not normal behaviour. After $G$, the restoration is \emph{verified} when three windows score at most $\tau_r$ and \emph{reinfected} when two consecutive windows exceed $\tau_r$, which re-isolates and holds the twin; without a verdict within 120\,s it is \emph{unverified}. We set $\tau_r = 60$: the 99th percentile of post-grace windows in the training and validation sessions is 43, below this floor. The quarantine is released either when the isolated checks pass (\emph{release-then-grace}, the default) or only when $G$ ends (\emph{isolate-through-grace}); in both cases the release is followed by a check for leftover rules and for client reachability. Restorations by the watchdog count towards the limit, and running restorations and holds are persisted, so a restarted engine keeps held devices isolated and stopping the engine never lifts a quarantine.
+\textbf{Response.} An alert is observed ($r<30$), rate-limited ($30 \le r \le \theta$, 1000\,kbit/s meter) or quarantined and restored ($r>\theta$), with $\theta=70$, or 50 for 1\,h after an escalation. Quarantine installs 12 OpenFlow rules that drop all traffic to and from the twin's MAC except narrow IP/ARP exchanges with the host's switch port, and drop the twin's MAC on other ports; every rule is read back and compared. If the controller is unreachable, isolation is retried on later alerts. While still isolated, the twin is checked (baseline digest, fresh disk copy, ping, HTTP); any failed check, failed restoration or third restoration within 10\,min holds it for an operator. Alerts are ignored until $G=90$\,s after a restoration, as boot traffic is abnormal; afterwards the restoration is \emph{verified} after three windows with $r \le \tau_r$ and \emph{reinfected} after two consecutive windows above $\tau_r = 60$, which re-isolates and holds the twin. The quarantine is released after the isolated checks (default) or only when $G$ ends (\emph{isolate-through-grace}). Restorations and holds are persisted, so stopping or restarting the engine never lifts a quarantine. Fig.~\ref{fig:timeline} shows one cycle.
 
 \begin{figure}[!t]
 \centering
@@ -166,204 +140,118 @@ Severity only raises the risk when the classifier is confident, and the anomaly 
 \draw[dashed] (70,1.6) -- (70,2.9) node[above]{release};
 \draw[dashed] (158,0) -- (158,2.9) node[above]{$G$ ends};
 \end{tikzpicture}
-\caption{One response cycle with median times from the live trials, relative to quarantine. Detection (dark) takes 3--16\,s depending on the attack; restoration 68\,s; checks while isolated (light) about 2\,s; grace period $G=90$\,s; verification (v) at least three 5-s windows. Release happens before $G$ by default and at the end of $G$ in the isolate-through-grace design.}
+\caption{One response cycle (median times, relative to quarantine): restoration 68\,s, isolated checks about 2\,s, grace $G=90$\,s, verification (v) at least three windows. Detection before quarantine takes 3--16\,s.}
 \label{fig:timeline}
 \end{figure}
 
 \section{Experimental Setup}
 \label{sec:setup}
-All live experiments ran on one Ubuntu 22.04 VirtualBox VM (4 vCPUs, 8\,GB RAM) on a laptop with 16\,GB RAM, with Python 3.10, Open vSwitch 2.17, Ryu 4.34 and Scapy, unless stated otherwise. Benign traffic from \texttt{cli} comprised idle periods, pings, periodic web requests and bursts of 10--20 concurrent requests. Attacks from \texttt{atk} were an nmap full scan (\texttt{-T4}, all ports), a slow scan (\texttt{-T2}, top 100 ports), a \texttt{curl} brute-force loop (1{,}500 logins with wrong passwords, 0.3\,s timeout), an \texttt{hping3} SYN flood on port 80, and periodic \texttt{curl} requests every 5 or 10\,s. The ``beacon'' class denotes these inbound periodic requests, not outbound command-and-control traffic.
+Live experiments ran on one Ubuntu 22.04 VirtualBox VM (4 vCPUs, 8\,GB RAM) with Open vSwitch 2.17 and Ryu 4.34. Benign traffic from \texttt{cli} mixed idle periods, pings, periodic web requests and bursts of 10--20 requests. Attacks from \texttt{atk} were an nmap full scan (\texttt{-T4}), a slow scan (\texttt{-T2}, top 100 ports), a \texttt{curl} login loop with wrong passwords, an \texttt{hping3} SYN flood and inbound periodic requests every 5 or 10\,s (``beacon'').
 
-\textbf{Data.} Sixteen sessions followed a fixed protocol: a restarted twin and recorder; benign idle, ping, web and burst traffic; six attack episodes in a session-specific shuffled order (full scan, slow scan, brute force, SYN flood, 5-s and 10-s periodic requests), each followed by benign web traffic; and a labelled restoration. Two earlier recordings were used for training only. The protocol's limit of two sessions per day was amended before the second session because of the project deadline (documented in the repository), so the sessions were recorded over about 20\,h, 15--45\,min apart. Two recordings failed (an automation-script fault stopped the recorder; a host freeze) and were replaced by spare sessions named in the split. The 18 recordings yield 7{,}259 windows, 5{,}967 of them labelled benign (3{,}926) or attack (2{,}041: 1{,}254 periodic-request, 358 brute-force, 321 scan and 108 flooding).
+\textbf{Data and split.} Sixteen protocol sessions (benign traffic, six shuffled attack episodes and a restoration) and two earlier recordings gave 18 recordings, 15--45\,min apart over about 20\,h, and 5{,}967 labelled windows (3{,}926 benign, 2{,}041 attack). Two failed recordings were replaced by spares named in the split, which was fixed before collection: 12 recordings for training, 3 for validation and 3 for testing. The threshold and variant were chosen on validation; we chose the augmented variant for its lower benign load in the rate-limit band (20 vs 268 windows/h), a rule set after inspecting test scores, but it has the \emph{lower} validation and test MCC, so it cannot have inflated the test results.
 
-\textbf{Splits and model selection.} Because adjacent windows are correlated, whole recordings are held out~\cite{arp}. The split was fixed before the first protocol session: 12 recordings for training (including the two earlier ones), three for validation and three for testing. Scaling bounds were fitted on the training recordings; the threshold and model variant were chosen on validation, and the final model was trained on the experiment VM. Variants with and without scan augmentation reached validation MCC 0.505 and 0.517. Because the response acts on every window in the rate-limit band, we chose, among variants within 0.02 MCC of the best, the one with fewer benign windows in that band (20 versus 268 per hour). This rule was introduced after an initial inspection of the comparison detectors' test scores, so the test results are not fully independent of model selection. The rule, however, selected the variant with the lower MCC on both validation (0.505 versus 0.517) and test (0.476 versus 0.516 at a common FPR), so it cannot have inflated the reported test scores.
-
-\textbf{Live and adversarial tests.} Attacker reachability was sampled every 2\,s by one ICMP echo from \texttt{atk} to the twin with a 1-s timeout. \emph{Live trials:} 60 trials, ten per class (full scan, slow scan, brute force, SYN flood, periodic requests, benign) in shuffled order, each with a fresh engine and database and no initial rules; attacks were capped at 180\,s (scans, brute force), 20\,s (flood) and 60\,s (periodic) and stopped once the twin was quarantined; benign trials were 2\,min of bursts and 2\,min of periodic requests. \emph{Unseen variants:} 5 trials each of a UDP flood (\texttt{hping3 --udp}, port 53, 20\,s) and a FIN scan (\texttt{nmap -sF -T4}, top 1{,}000 ports), neither present in the training data. \emph{Re-attack:} 15 trials per grace-period design in which a 20-s flood triggered quarantine and restoration and a 150-s flood started 10, 30 or 60\,s after release. \emph{Long benign run:} 12\,h of a random mix of the protocol's benign episodes (web requests, bursts, pings, idle) with no attacks and the full loop active, sampling the CPU and memory of each component every 30\,s. \emph{Policy replay:} the recorded risk streams replayed through alternative policies. \emph{Bypass:} 5 trials $\times$ 5 marked probes per case, re-run on the final 12-rule quarantine. \emph{Controller failure:} on the 12-rule quarantine, Ryu stopped during a quarantine and during an isolation request (5 trials each). \emph{IP-based source-blocking baseline:} 5 trials with drop rules on the attacker's IP address, after which the attacker changed its IP address, and then its IP and MAC addresses. \emph{Meter:} a client's ping round-trip time and page-load time with and without the meter (60 requests each). \emph{Collector capture:} SYN streams at about 570 and 2{,}500\,packets/s and a flood, comparing the monitor's collector with \texttt{tcpdump} on the mirror port (3 trials each). Removal of planted changes (10 trials), restoration faults (corrupt image, slow boot, frozen emulator; 5 trials each), the meter's effect on a flood and \texttt{tcpdump} capture rates were measured on earlier copies of the same VM image; the per-test logs are in the repository.
+\textbf{Live tests.} Attacker reachability was sampled every 2\,s by one ICMP echo from \texttt{atk}. We ran 60 live trials (10 per class, shuffled, fresh engine each), 5 trials each of a UDP flood and a FIN scan absent from training, 15 re-attack trials per grace design (a 20-s flood, then a 150-s flood 10, 30 or 60\,s after release), a 12-hour benign run, and bypass, controller-failure, source-blocking, meter and capture tests (5 trials each). Planted-change removal and restoration faults were run on an earlier copy of the VM image; all logs are in the repository.
 
 \section{Results}
 \label{sec:results}
-\subsection{Detection on Held-Out Sessions (RQ1)}
-Table~\ref{tab:det} reports the detector on the three test sessions, each evaluated once. All scan, brute-force and flooding windows were labelled malicious (49, 32 and 13 windows), but only 59\% of the 221 periodic-request windows; as the largest attack class, periodic requests dominate recall and F1. Validation and test MCC agree (0.505 and 0.486), but an episode-block bootstrap over the test sessions (48 episodes, 2{,}000 resamples) gives a 95\% interval of 0.26--0.69, and the per-session MCC ranges from 0.41 to 0.60.
+\subsection{Response and Recovery (RQ1)}
+Every flood, brute-force and full-scan attack and both unseen variants were quarantined, restored and verified (40/40; Table~\ref{tab:e7}); rules were installed and read back in 0.03\,s, restoration took a median of 68\,s, and the twin was released 70\,s after quarantine. The attacker reached the twin in no sample during a quarantine. No benign or periodic-request trial was quarantined (0/20, Wilson upper bound 16\%), though 13 were rate-limited. Slow scans were the main miss: at \texttt{-T2}, too few probes fall into a window to exceed $r=70$, so 4 of 10 were only rate-limited. Replaying the risk streams, $\theta=50$ quarantines all ten but also a benign twin 1.5 times per hour, and $\theta=90$ misses most brute-force attacks; we kept $\theta=70$ because a quarantine costs over a minute of downtime.
 
 \begin{table}[!t]
 \centering
-\caption{Detection on the Test Sessions (Label Threshold 0.15); FA/h: Benign Windows Labelled Malicious per Hour}
-\label{tab:det}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccccc}
-\toprule
-Session & Prec. & Recall & F1 & FPR & MCC & FA/h\\
-\midrule
-S07 & 0.594 & 0.594 & 0.594 & 0.184 & 0.410 & 133\\
-S12 & 0.664 & 0.821 & 0.734 & 0.187 & 0.603 & 135\\
-S16 & 0.565 & 0.718 & 0.632 & 0.247 & 0.446 & 178\\
-Pooled & 0.609 & 0.711 & 0.656 & 0.206 & 0.486 & 148\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Operating points of the response.} The label threshold is not what the response acts on. (The deployed detector's MCC is 0.486 at the label threshold of 0.15 and 0.476 at the slightly different threshold that matches the common FPR in Table~\ref{tab:base}.) Table~\ref{tab:action} reports the policy bands: at $r \ge 30$ (any action) precision is 0.82 and FPR 0.033 (about 24 benign windows per hour); at $r > 70$ (quarantine) precision is 1.00 and FPR 0, with recall 0.23. All brute-force and flooding windows reach the quarantine band, as do 55\% of scan windows, but no periodic-request window does. Fig.~\ref{fig:risk} shows why: benign and periodic-request windows lie almost entirely below 50, brute-force and flooding windows near the top of the range, and scan windows straddle the quarantine threshold, so whether a scan is quarantined depends on how many probes fall into one window.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{risk_bands.pdf}
-\caption{Risk scores of the test windows per class (window counts in parentheses) with the policy bands; the dotted line marks the stricter post-escalation threshold $\theta=50$.}
-\label{fig:risk}
-\end{figure}
-
-\begin{table}[!t]
-\centering
-\caption{Test Windows Reaching Each Policy Band}
-\label{tab:action}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcc}
-\toprule
- & $r \ge 30$ (any action) & $r > 70$ (quarantine)\\
-\midrule
-Precision / recall & 0.82 / 0.34 & 1.00 / 0.23\\
-FPR & 0.033 & 0.000\\
-\midrule
-Benign (699 windows) & 3.3\% & 0.0\%\\
-Scan (49) & 77.6\% & 55.1\%\\
-Brute force (32) & 100\% & 100\%\\
-DoS (13) & 100\% & 100\%\\
-Periodic requests (221) & 10.9\% & 0.0\%\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Baselines and ablations.} For a fair comparison, Table~\ref{tab:base} sets every detector's threshold to the deployed detector's validation FPR (0.216) and reports test scores (scikit-learn 1.7.2, as deployed). The hybrid is not the best detector: XGBoost alone (MCC 0.509), the fused model without augmentation (0.516), logistic regression (0.499) and random forest (0.495, highest ROC AUC 0.874 against 0.847) all match or exceed it. With differences of at most 0.04 MCC and the bootstrap interval above, no detector is clearly better; the deployed variant was chosen for its lower benign load in the rate-limit band, not for MCC. Detectors trained only on benign windows trail (MCC 0.28--0.30). In the monitor ablation, network features alone give MCC 0.327, adding system-call features 0.423 and adding energy features 0.476. The energy features' net value is inconclusive: they raise MCC from 0.423 to 0.476, a gain well inside the bootstrap interval; the host-side CPU-utilisation feature is the top contributor in half of the benign rate-limit windows of the long run (see the long benign run below); and, with all sessions on one host, part of any gain may be host-specific. Setting the anomaly term to $a=0$ in~\eqref{eq:risk} lowers benign windows at $r \ge 30$ from 3.3\% to 1.0\%, but no scan window and only 87.5\% of brute-force windows then reach the quarantine band.
-
-\begin{table}[!t]
-\centering
-\caption{Test Scores at a Common Validation FPR of 0.216}
-\label{tab:base}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.7cm}cccc}
-\toprule
-Detector & F1 & MCC & FPR & AUC\\
-\midrule
-Deployed hybrid (aug.) & 0.648 & 0.476 & 0.203 & 0.847\\
-Fused, without augmentation & 0.676 & 0.516 & 0.195 & 0.861\\
-XGBoost only & 0.671 & 0.509 & 0.196 & 0.858\\
-SGD only & 0.620 & 0.435 & 0.212 & 0.817\\
-Random forest & 0.663 & 0.495 & 0.210 & 0.874\\
-Logistic regression & 0.666 & 0.499 & 0.209 & 0.849\\
-Autoencoder (benign only) & 0.497 & 0.284 & 0.199 & 0.746\\
-Isolation forest (benign only) & 0.507 & 0.296 & 0.202 & 0.734\\
-\midrule
-Hybrid, network features (28) & 0.534 & 0.327 & 0.205 & 0.816\\
-Hybrid, network + syscall (39) & 0.609 & 0.423 & 0.203 & 0.834\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Periodic requests.} The weak periodic-request result is partly a labelling artefact. Of the 1{,}254 periodic-request windows, 56\% contain no HTTP packet, because a 5-s window often falls between requests sent every 5 or 10\,s; these windows are labelled as attack only because they overlap the attack phase. On the test sessions, the detector flags all of the windows without HTTP and only 14\% of those that do contain a request. Its apparent periodic-request recall therefore does not come from recognising the requests, and a single 5-s window cannot capture periodicity at these intervals. Because windows without HTTP are flagged, we checked whether the detector responds to residual host state after attacks rather than to traffic: benign test windows starting within 30\,s of an attack episode were labelled malicious in 6.3\% of cases, those 30--120\,s after in 1.0\%, and all other benign windows, mostly in the benign block that opens each session, in 51\% (similar in validation and training). False positives therefore do not concentrate after attacks; rather, quiet windows are often flagged regardless of context, which also explains the flagged periodic-request windows without requests.
-
-\subsection{Response and Recovery (RQ2)}
-\textbf{Live trials.} Every full-scan, brute-force and flooding attack was quarantined, restored and verified (30/30; Wilson 95\% interval 0.72--1.00 per class), and slow scans were quarantined in 6/10 trials and rate-limited in the rest (Table~\ref{tab:e7}). Scans need more time because their windows reach the quarantine band only after enough probes. The slow-scan result is the main live miss: at \texttt{-T2}, nmap sends too few probes per 5-s window for the risk to exceed 70, so 4 of 10 slow scans were only rate-limited. The policy replay below shows that $\theta=50$ would have quarantined all ten, but at 1.5 benign quarantines per hour; we kept $\theta=70$ because a quarantine costs at least 70\,s of downtime, whereas a rate-limited slow scan only slows the attacker. Rules were installed and read back in a median of 0.03\,s; restorations took a median of 68\,s (67.6--77.1\,s); all 36 passed the isolated checks and were verified; and the twin was released a median of 70\,s after quarantine. The attacker reached the twin in no reachability sample while the quarantine was in place. No benign or periodic-request trial was quarantined (0/20; Wilson upper bound 16\%), but 7 benign and 6 periodic-request trials were rate-limited at least once. Both unseen variants were quarantined, restored and verified in 5/5 trials, the UDP flood in a median of 4.7\,s and the FIN scan in 15.6\,s, close to their trained counterparts; with two variants and five trials each, this is limited evidence of generalisation.
-
-\begin{table}[!t]
-\centering
-\caption{Live Trials; Any Action: Rate-Limited or Quarantined at Least Once}
+\caption{Live Trials; Any: Rate-Limited or Quarantined}
 \label{tab:e7}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
 \toprule
-Class & Trials & Quarantined & Any & Attack $\to$ quarantine (s)\\
- & & (verified) & action & median [min, max]\\
+Class & $n$ & Quar.\ (verif.) & Any & Time to quar. (s)\\
 \midrule
 Flood (DoS) & 10 & 10 (10) & 10 & 3.0 [0.3, 4.8]\\
 Brute force & 10 & 10 (10) & 10 & 3.4 [1.5, 6.0]\\
 Full scan & 10 & 10 (10) & 10 & 15.2 [13.4, 17.4]\\
 Slow scan & 10 & 6 (6) & 10 & 31.9 [21.7, 42.1]\\
-Periodic requests & 10 & 0 & 6 & --\\
+Periodic req. & 10 & 0 & 6 & --\\
 Benign & 10 & 0 & 7 & --\\
-\midrule
 UDP flood (unseen) & 5 & 5 (5) & 5 & 4.7 [2.0, 6.2]\\
 FIN scan (unseen) & 5 & 5 (5) & 5 & 15.6 [13.3, 17.4]\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Containment cost.} On an earlier VM copy, in quarantine 200/200 attacker pings were dropped and HTTP was blocked while the host's restoration check received 5/5 replies, and the disk file received a new inode after each restoration. The meter reduced delivered SYN packets by about 47\% (29.7/22.3\,k, 56.2/27.0\,k and 55.0/24.6\,k without/with the meter). On the 8\,GB VM it had no measurable effect on a legitimate client: ping round-trip time was 1.74 and 1.83\,ms and page-load time 0.046 and 0.049\,s without and with the meter, with 60/60 pages loaded in both cases.
-
-\textbf{Long benign run and overhead.} In 12.0\,h (8{,}651 windows) the system never quarantined, restored or held the twin; the maximum risk was 70, one point below the quarantine band. It took 660 rate-limit actions (55 per hour); 822 windows (68 per hour) reached the band, about three times the 24 per hour expected from the test sessions. Of these 822 windows, 38\% fell in bursts, 32\% between episodes and 28\% in idle periods, and under 2\% during periodic web requests or pings; equivalently, 14\% of burst and idle windows, 12\% of between-episode windows and under 1\% of web-request and ping windows reached the band; the CPU-utilisation energy feature was the top SHAP feature in 51\% of them. Rate-limiting is therefore the main operational cost, and part of it stems from the host-side energy proxy. Alerts were emitted a median of 0.44\,s (95th percentile 0.55\,s) after each window closed. The detector, capture and engine used 1.3\%, 0.3\% and 0.1\% of one CPU and 139, 101 and 33\,MB of memory, against 6.2\% and 657\,MB for the emulated router.
-
-\textbf{Reducing benign rate-limiting (replay).} We replayed the recorded risk streams through stricter entry rules for the rate-limit band, leaving the quarantine rule unchanged (Table~\ref{tab:rl}); this is an offline replay, not a live result. Requiring two consecutive windows with $r \ge 30$ cut actions in the 12-hour benign run from 55 to 9.5 per hour and on the benign parts of the test sessions from 18.5 to 2.1 per hour. Every scan, brute-force and flooding episode in the test sessions still received an action and the quarantine decisions were unchanged, but the first action on a scan came a median of 12.5\,s later, and no periodic-request episode was acted on. Hysteresis (enter at 40, stay above 30) was less effective.
+\textbf{Benign operation and its cost.} In 12\,h of benign traffic the system never quarantined the twin (maximum risk 70), but took 55 rate-limit actions per hour, mostly in bursts, idle periods and between episodes; the CPU-based energy feature was the top contributor in half of them. The meter itself had no measurable effect on a client (ping 1.74 vs 1.83\,ms, page load 0.046 vs 0.049\,s, 60/60 loads). Alerts were emitted 0.44\,s after each window, and the detector, capture and engine used under 2\% of one CPU and 273\,MB in total. In an offline replay with the quarantine rule unchanged (Table~\ref{tab:rl}), requiring two consecutive windows with $r \ge 30$ cut benign actions to 9.5 per hour, while every scan, brute-force and flood episode in the test sessions was still acted on, a scan 12.5\,s later.
 
 \begin{table}[!t]
 \centering
-\caption{Rate-Limit Entry Rules, Offline Replay of Recorded Risk Streams (Quarantine Rule Unchanged)}
+\caption{Rate-Limit Entry Rules (Offline Replay)}
 \label{tab:rl}
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccc}
 \toprule
-Entry rule & \shortstack{12-h run\\actions/h} & \shortstack{Test benign\\actions/h} & \shortstack{Test episodes acted on\\scan, BF, DoS / periodic}\\
+Entry rule & \shortstack{12-h run\\actions/h} & \shortstack{Test benign\\actions/h} & \shortstack{Episodes acted on\\attacks / periodic}\\
 \midrule
-1 window $\ge$30 (deployed) & 54.9 & 18.5 & 12/12 / 3/6\\
-2 consecutive $\ge$30 & 9.5 & 2.1 & 12/12 / 0/6\\
-3 consecutive $\ge$30 & 2.7 & 2.1 & 12/12 / 0/6\\
-Enter $\ge$40, stay $\ge$30 & 25.3 & 12.4 & 12/12 / 2/6\\
+1 window (deployed) & 54.9 & 18.5 & 12/12 / 3/6\\
+2 consecutive & 9.5 & 2.1 & 12/12 / 0/6\\
+3 consecutive & 2.7 & 2.1 & 12/12 / 0/6\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Policy replay.} Among quarantine-only, rate-limit-only, $\theta=50$, $\theta=90$ and two-consecutive-windows-above-70 policies, $\theta=50$ would also quarantine all 10 slow scans but would quarantine a benign twin 1.5 times per hour (episodes at least 5\,min apart); $\theta=90$ and the two-window rule missed most brute-force attacks and all slow scans; and rate-limiting alone never isolates an attacker. The deployed bands were the only tested setting with no benign quarantine that still quarantined every flood, brute-force attack and full scan. Because the recorded streams contain no attack traffic after the deployed quarantine, the replay cannot show how attacks would have continued under slower policies.
+\subsection{Robustness of the Response (RQ2)}
+\textbf{Bypass and source blocking.} Under quarantine, no probe reached its target with the attacker's own identity, a spoofed host IP, a spoofed host MAC and IP, a spoofed twin MAC or ARP (0/25 each; without quarantine all 25 IP probes and 5 of 25 ARP probes were delivered), and the controller API was unreachable (0/10). An IP-based source block stopped the attacker's address (0/25) and kept a client served (10/10), but after the attacker changed its IP, or its IP and MAC, 25/25 probes got through in every trial. A switch-port block was not tested.
 
-\subsection{Robustness of the Response (RQ3)}
-\textbf{Planted changes.} On the stopped twin's disk we planted a file under \texttt{/etc}, a line appended to \texttt{/etc/profile} and a boot script in \texttt{/etc/init0.d} that writes a marker. Without restoration all three persisted and the script ran; after restoration none remained and the script did not run, in 10/10 trials. This shows removal of persistent disk state, not detection or eradication of an exploit-installed compromise.
+\textbf{Controller failure.} With Ryu stopped during a quarantine, secure fail mode kept all 12 rules and the attacker reached the twin in none of about 250 probes. Isolation requested while Ryu was down failed (5/5), but with retry the quarantine was installed 5--6\,s after Ryu returned (5/5).
 
-\textbf{Quarantine bypass.} On the final 12-rule quarantine, no marked probe reached its target in any bypass case: the attacker's own identity, a spoofed host IP, a spoofed host MAC and IP, a spoofed twin MAC towards the host, and ARP for the twin (0/25 each). Without a quarantine, all 25 IP probes and their 25 replies, and 5 of 25 ARP probes, were delivered. The controller API and dashboard were unreachable from the attacker (0/10).
+\textbf{Restoration faults and planted changes.} All 15 injected faults (corrupt image, slow boot, frozen emulator) ended with the twin held and still quarantined. A file, a profile line and a boot script planted offline on the disk persisted without restoration and were gone after it in 10/10 trials, which shows removal of persistent disk state, not of an exploit.
 
-\textbf{IP-based source blocking.} Drop rules on the attacker's IP address blocked it (0/25 probes in each of 5 trials) and left a legitimate client fully served (10/10 pings and 10/10 page loads). After the attacker changed its IP address, or its IP and MAC addresses, 25/25 probes reached the twin in every trial. IP-based source blocking thus preserves availability but is evaded by an address change, whereas the device quarantine resisted the same changes at the cost of taking the twin offline. Blocking by switch port, as our quarantine identifies the host, would resist an address change but was not tested, and an attacker spoofing a legitimate client's address would make source blocking cut off that client.
+\textbf{Re-attack.} Every re-attack was caught under both designs (15/15 each). The delay is measured from release, so under isolate-through-grace the re-attack starts after $G$ by construction. Isolating through $G$ cut the median time from re-attack to re-quarantine from 72.5\,s [28--119] to 34.6\,s [6--81] (Mann--Whitney $p=0.001$) but extended the first quarantine from 69 to 163\,s; attacker reachability fell from 10\% to 5\% of samples ($p=0.38$). The residual 35\,s is alert latency, not detection: the first re-attack window scored above 70 in 14 of 15 trials, but under the sustained flood the detector emitted windows up to 75\,s late. Re-attacks were caught for every $\tau_r$ from 40 to 80; $\tau_r=40$ wrongly marked one of 16 clean restorations as reinfected.
 
-\textbf{Controller failure.} On the 12-rule quarantine, with the controller stopped during a quarantine, secure fail mode kept all 12 rules: no attacker probe reached the twin (0 of 49--52 per trial), the host kept access, the emulator stayed up, and the rules were intact after the controller restarted. Isolation requested while the controller was down failed in 5/5 trials; with retry on later alerts, the quarantine was installed 5--6\,s after the controller returned in 5/5 trials.
+\textbf{Failures of the response itself.} Testing exposed four faults, each fixed and re-tested: (1) in standalone fail mode, the switch discarded the quarantine 12\,s after the controller stopped; (2) allow rules pinned to the host's MAC broke the restoration's liveness check, because restoration changes that MAC; (3) stopping the engine lifted the quarantine and a restarted engine forgot it; and (4) an alert from a restoring twin was read as an operator's clearance and released it early. Self-healing systems should be tested against such failures, not only against attacks.
 
-\textbf{Restoration faults.} All 15 injected faults ended with the restoration marked failed, the twin held, the 12 rules still installed after the engine exited, and the attacker blocked. A failed restoration took about 205\,s (corrupt image, frozen emulator) or 25\,s (slow boot), and recovery afterwards 80--90\,s. Stopping or killing the engine during a restoration also kept the quarantine, and a restarted engine held the twin.
+\subsection{Detection on Held-Out Sessions (RQ3)}
+On the three test sessions, the detector labelled every scan, brute-force and flood window malicious and 59\% of periodic-request windows (MCC 0.486, F1 0.656, FPR 0.206; per session MCC 0.41--0.60; episode-block bootstrap 95\% interval 0.26--0.69). At the response's operating points it is far more precise: at $r \ge 30$ precision is 0.82 at FPR 0.033, and at $r>70$ precision is 1.00 at FPR 0 (Fig.~\ref{fig:risk}). At a common validation FPR (Table~\ref{tab:base}), XGBoost alone, logistic regression and random forest match or exceed the hybrid, so no detector is clearly better. System-call and energy features raise MCC over network features alone, but the energy gain lies within the bootstrap interval and comes from a host-specific proxy, so its value is inconclusive. Periodic-request recall is a labelling artefact: 56\% of those windows contain no request, and the detector flags all of these but only 14\% of windows with a request. Benign windows shortly after an attack were not flagged more often (6\% within 30\,s vs 51\% for the rest), so the detector does not respond to residual post-attack state; it flags quiet windows generally.
 
-\textbf{Re-attack after restoration.} Table~\ref{tab:reattack} compares the two grace-period designs. The re-attack delay is measured from the release of the quarantine. With release-then-grace, the re-attack therefore falls inside $G$, while with isolate-through-grace the release happens when $G$ ends, so the re-attack starts after it by construction; removing this window is the purpose of the design. Every re-attack was caught in both (15/15; Wilson interval 0.80--1.00): with isolate-through-grace, 4 by the reinfection rule, whose verdict was still pending, and 11 by the normal policy. With release-then-grace, re-quarantine came only after $G$ ended, 100--110\,s after release, a median of 72.5\,s after the re-attack started; isolating the twin until $G$ ended cut this to 34.6\,s (Mann--Whitney $p=0.001$), but extended the first quarantine from a median of 69 to 163\,s. The share of reachability samples in which the attacker reached the twin fell from 10\% (20/196) to 5\% (2/43), a difference not significant with these counts (Fisher $p=0.38$). Re-quarantine took longer than the 3\,s of a first flood because of alert latency, not detection: the first window of a re-attack scored above 70 in 14 of 15 trials, but during the sustained 150-s flood the detector fell behind, emitting windows up to 75\,s after they closed (against 0.44\,s in normal operation), and while a restoration was still being verified the reinfection rule waited for a second high window. In 5 trials the first high alert arrived within 6\,s and the twin was re-quarantined within 10\,s. Varying $\tau_r$ over the recorded streams from 40 to 80 still caught all 15 re-attacks; at 40, one of 16 clean restorations was wrongly marked reinfected, and none at 50--80.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{risk_bands.pdf}
+\caption{Risk scores of test windows per class with the policy bands; dotted: post-escalation $\theta=50$.}
+\label{fig:risk}
+\end{figure}
 
 \begin{table}[!t]
 \centering
-\caption{Re-Attack After Restoration (15 Trials per Design; Delay Measured from Release; Median [Min, Max])}
-\label{tab:reattack}
+\caption{Test Scores at a Common Validation FPR (0.216)}
+\label{tab:base}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcc}
+\begin{tabular}{lccc}
 \toprule
- & Release-then-grace & Isolate-through-grace\\
+Detector & MCC & FPR & AUC\\
 \midrule
-Re-attacks caught & 15/15 & 15/15\\
-Re-attack $\to$ re-quarantine (s) & 72.5 [28.2, 118.5] & 34.6 [6.0, 81.2]\\
-Attacker reached twin (samples) & 20/196 (10\%) & 2/43 (5\%)\\
-First quarantine duration (s) & 69 [66, 93] & 163 [115, 229]\\
+Deployed hybrid & 0.476 & 0.203 & 0.847\\
+Hybrid, no augmentation & 0.516 & 0.195 & 0.861\\
+XGBoost only & 0.509 & 0.196 & 0.858\\
+Random forest & 0.495 & 0.210 & 0.874\\
+Logistic regression & 0.499 & 0.209 & 0.849\\
+Autoencoder / isolation forest & 0.28 / 0.30 & 0.20 / 0.20 & 0.75 / 0.73\\
+Hybrid, network only (28) & 0.327 & 0.205 & 0.816\\
+Hybrid, network + syscall (39) & 0.423 & 0.203 & 0.834\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\textbf{Capture fidelity.} On an earlier VM copy, \texttt{tcpdump} on the mirror port captured every SYN at about 570 and 2{,}500\,packets/s and 97\% at 132{,}000\,packets/s, while only 3.6\% of the flood reached the twin's port. On the 8\,GB VM, the monitor's own collector, however, recorded 89--96\% of the packets seen by \texttt{tcpdump} at about 570\,packets/s, 35--39\% at about 2{,}500\,packets/s and 2--3\% during a flood. High-rate attacks were still detected, but the detector's network volume features undercount under load.
 
 \section{Discussion and Limitations}
 \label{sec:discussion}
-\textbf{Availability.} An attacker can trigger quarantine and 70\,s to 3\,min of downtime, depending on the host and grace-period design, and repeated attacks lead to a hold until an operator acts; on a physical router this would disconnect its users. IP-based source blocking avoids this cost but, in our test, was evaded by an address change. A combined strategy, blocking the source (for instance by switch port) first and reserving quarantine and restoration for evidence of on-device compromise or repeated attacks, is a natural next step. Benign rate-limiting (55 actions per hour) is a smaller but far more frequent availability cost; the two-window entry rule would remove most of it, at the cost of slower first action on scans. Restoration also discards legitimate changes since the baseline and does not patch the vulnerability; the hold rule caps repeated restorations.
+\textbf{Availability.} An attacker can trigger 70\,s to 3\,min of downtime, and repeated attacks a hold; IP-based source blocking avoids this but is evaded by an address change. Blocking the source by switch port first and reserving restoration for repeated attacks or evidence of compromise is a natural next step. Isolating through the grace period trades downtime for less exposure.
 
-\textbf{Grace period.} Ignoring alerts for 90\,s prevents boot traffic from triggering another restoration. Released early, the twin is exposed until the period ends; kept isolated, it is protected but offline for longer. Which design is preferable depends on whether exposure or downtime is costlier for the device.
+\textbf{Threats to validity.} Removal was shown only for planted changes. All sessions were recorded on one host within 20\,h, which particularly affects the energy features. We used one firmware image, scripted attacks, synthetic benign traffic and no physical router; re-attacks used floods only, and the unseen attacks are variants of trained types. Weights and bands were set by design. The collector undercounts packets (35--39\% of \texttt{tcpdump} at 2{,}500\,packets/s, 2--3\% in a flood) and alerts lag under sustained floods. Live classes have 5--10 trials, and the post-escalation threshold and third-restoration hold were tested only by unit tests.
 
-\textbf{Failures of the response itself.} Testing the response exposed four faults, each fixed and re-tested: (1) in standalone fail mode, a stopped controller caused the quarantine rules to be discarded; (2) allow rules pinned to the host's MAC address cut off the restoration's own liveness check, because restoration changes that address; (3) stopping the engine lifted the quarantine and a restarted engine forgot the isolation; and (4) background restoration let an alert from the restoring twin be read as an operator's clearance, releasing it early. Self-healing systems should be evaluated against such failure modes, not only against attacks.
-
-\textbf{Ethics and reproducibility.} All attacks targeted an emulated device on an isolated bridge; no real malware or third-party system was involved. The repository contains the code, collection protocol, session split, per-session metadata, raw features, frozen model, the logs of every experiment, the analysis scripts and the list of required packages; all results in this paper were produced from the commit tagged \texttt{paper-results-v1}. The firmware is the vendor's public release.
-
-\textbf{Threats to validity.} Removal was shown only for changes planted offline, not for an exploit-installed compromise. All sessions were recorded on one host within about 20\,h, so training and test sessions share host conditions, which particularly affects the energy features. The evaluation covers one firmware image, scripted attacks with fixed parameters, synthetic benign traffic and no physical router; re-attacks used floods only, and the unseen variants are variants of trained attack types. Weights and bands were set by design, and the variant-selection rule was fixed after inspecting test scores. Periodic-request labels include windows without any request. The collector undercounts packets and alerts lag under sustained floods. Live classes have 5--10 trials, and the post-escalation threshold and third-restoration hold were tested only by unit tests.
+\textbf{Ethics and reproducibility.} All attacks targeted an emulated device on an isolated bridge. The code, protocol, split, raw features, frozen model and every experiment log are in the repository at the commit tagged \texttt{paper-results-v1}.
 
 \section{Conclusion}
 \label{sec:conclusion}
-We built and measured a graded detection-to-recovery loop on re-hosted router firmware. Flooding, brute-force and full-scan attacks and two unseen variants were quarantined, restored and verified in every live trial, with no benign quarantine in 20 trials or 12 hours; the quarantine resisted spoofing, ARP, controller failure and address changes that defeated IP-based source blocking; restoration removed planted persistent changes; and injected faults left the twin isolated. Testing also exposed four failure modes of the response itself, which we argue self-healing systems should be tested for. Isolation through the grace period halved the time to re-quarantine a returning attacker at the cost of downtime, and a two-window entry rule would remove most benign rate-limiting. The detector, by contrast, was no better than simple baselines, and its periodic-request results reflect label noise. Future work will detect periodic requests with features spanning several windows, evaluate the two-window rule live, combine port-based source blocking with quarantine, demonstrate removal of an exploit-installed compromise, and extend the evaluation to more hosts, firmware images and physical devices.
+On re-hosted router firmware, a graded detection-to-recovery loop quarantined, restored and verified every flood, brute-force and full-scan attack and two unseen variants, with no benign quarantine; its quarantine resisted spoofing, controller failure and address changes that defeated IP-based source blocking; and testing exposed four failure modes of the response itself. Isolation through the grace period halved re-quarantine time, and a two-window rule would remove most benign rate-limiting. The detector was no better than simple baselines. Future work will detect periodicity across windows, evaluate the two-window rule live, combine port-based blocking with quarantine, and extend the evaluation to exploit-installed compromise, more firmware and physical devices.
 
 \begin{thebibliography}{27}
 \bibitem{mirai} M. Antonakakis \emph{et al.}, ``Understanding the Mirai botnet,'' in \emph{Proc. 26th USENIX Security Symp.}, 2017, pp. 1093--1110.
