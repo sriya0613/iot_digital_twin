@@ -74,6 +74,9 @@ attack_cmd() {
     bruteforce) echo "timeout 180 bash -c 'for i in \$(seq 1 1500); do curl -s -m 0.3 -u admin:wrong\$i http://$DEV/ >/dev/null; done'" ;;
     dos)        echo "timeout 20 hping3 -S --flood -p 80 $DEV" ;;
     beacon)     echo "timeout 60 bash -c 'while true; do curl -s -m 2 http://$DEV/ >/dev/null; sleep 5; done'" ;;
+    # unseen variants (never in training data): different protocol / scan technique
+    udpflood)   echo "timeout 20 hping3 --udp --flood -p 53 $DEV" ;;
+    finscan)    echo "timeout 180 nmap -sF -T4 --top-ports 1000 $DEV" ;;
     *) return 1 ;;
   esac
 }
