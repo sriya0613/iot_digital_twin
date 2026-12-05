@@ -98,12 +98,12 @@ This work & \cmark & \cmark & \cmark & \cmark & \cmark & planted\\
 \label{sec:arch}
 The system (Fig.~\ref{fig:arch}) has a testbed, a monitor, a detector and a response engine that logs decisions to a database and dashboard. \textbf{Threat model.} The adversary controls a host on the device's LAN and can scan, flood, brute-force the login, send periodic requests, spoof MAC/IP addresses or ARP to bypass a quarantine, and return after a restoration. The host, baseline image, controller and monitoring pipeline are trusted, but controller availability is not assumed; host compromise, payload inspection and evasive attackers are out of scope. A matching digest shows that the stored baseline is unchanged, not that it is free of vulnerabilities, so restoration does not patch the firmware. The controller API and dashboard listen only on the host's loopback interface. Automatic containment can itself be abused to cause downtime (Section~\ref{sec:discussion}).
 
-\begin{figure}[!t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{batchnumber_1.jpeg}
+\includegraphics[width=0.8\textwidth]{batchnumber_1.jpeg}
 \caption{System architecture: re-hosted firmware twin on an SDN bridge, monitors, hybrid detector and response engine.}
 \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 \textbf{Twin and network.} The DIR-868L firmware (2.05b02) runs unmodified under FirmAE~\cite{firmae} on \texttt{qemu-system-arm}. Its tap joins an Open vSwitch bridge~\cite{ovs} controlled by Ryu~\cite{ryu} over OpenFlow~1.3, together with the host, an attacker namespace (\texttt{atk}) with no route beyond the bridge, a benign client namespace (\texttt{cli}) and a mirror port. The bridge runs in \emph{secure} fail mode, so rules persist if the controller stops. \textbf{Restoration} stops the emulator, replaces the disk with a fresh copy of the baseline image $D_0$ (registered by SHA-256), boots through FirmAE and reports success when the twin answers through the bridge; a failed boot is retried once. QEMU snapshot reversion takes about 1\,s but skips FirmAE's network set-up and leaves the twin unreachable, so we restore the disk. Each restoration records whether the disk received a new inode. Restoration changes the twin's switch port and the host interface's MAC, so containment identifies the twin by MAC and the host by switch port.
 
@@ -181,6 +181,8 @@ FIN scan (unseen) & 5 & 5 (5) & 5 & 15.6 [13.3, 17.4]\\
 
 \textbf{Benign operation and its cost.} In 12\,h of benign traffic the system never quarantined the twin (maximum risk 70), but took 55 rate-limit actions per hour; 822 windows (68 per hour) reached the band, three times the rate expected from the test sessions. Of these, 38\% fell in bursts, 32\% between episodes and 28\% in idle periods, and under 2\% during web requests or pings, and the CPU-based energy feature was the top contributor in half of them, so part of this cost stems from the host-side proxy. The meter itself had no measurable effect on a client (ping 1.74 vs 1.83\,ms, page load 0.046 vs 0.049\,s, 60/60 loads). Alerts were emitted 0.44\,s after each window, and the detector, capture and engine used under 2\% of one CPU and 273\,MB in total. In an offline replay with the quarantine rule unchanged (Table~\ref{tab:rl}), requiring two consecutive windows with $r \ge 30$ cut benign actions to 9.5 per hour, while every scan, brute-force and flood episode in the test sessions was still acted on, a scan 12.5\,s later.
 
+\textbf{Containment details.} On an earlier copy of the VM image, quarantine dropped 200/200 attacker pings and blocked HTTP while the host's restoration check received 5/5 replies, the disk received a new inode after every restoration, and the meter reduced the SYN packets delivered during 10-s floods by about 47\%. A restoration there took 2.5--3\,min, against 70\,s on the 8\,GB VM, so downtime depends strongly on the host. On the mirror port, \texttt{tcpdump} captured every SYN at about 570 and 2{,}500\,packets/s and 97\% at 132{,}000\,packets/s, but the monitor's own collector recorded only 89--96\%, 35--39\% and 2--3\% of those packets; high-rate attacks were still detected, but their volume features are undercounted.
+
 \begin{table}[!t]
 \centering
 \caption{Rate-Limit Entry Rules (Offline Replay)}
@@ -228,7 +230,27 @@ First quarantine (s) & 69 [66, 93] & 163 [115, 229]\\
 \textbf{Failures of the response itself.} Testing exposed four faults, each fixed and re-tested: (1) in standalone fail mode, the switch discarded the quarantine 12\,s after the controller stopped; (2) allow rules pinned to the host's MAC broke the restoration's liveness check, because restoration changes that MAC; (3) stopping the engine lifted the quarantine and a restarted engine forgot it; and (4) an alert from a restoring twin was read as an operator's clearance and released it early. Self-healing systems should be tested against such failures, not only against attacks.
 
 \subsection{Detection on Held-Out Sessions (RQ3)}
-On the three test sessions, the detector labelled every scan, brute-force and flood window malicious and 59\% of periodic-request windows (MCC 0.486, F1 0.656, FPR 0.206; per session MCC 0.41--0.60; episode-block bootstrap 95\% interval 0.26--0.69). At the response's operating points it is far more precise: at $r \ge 30$ precision is 0.82 at FPR 0.033, and at $r>70$ precision is 1.00 at FPR 0 (Table~\ref{tab:action}, Fig.~\ref{fig:risk}). Benign and periodic-request windows lie almost entirely below 50 and brute-force and flood windows near the top, while scan windows straddle the quarantine threshold, so whether a scan is quarantined depends on how many probes fall into one window. At a common validation FPR (Table~\ref{tab:base}), XGBoost alone, logistic regression and random forest match or exceed the hybrid, so no detector is clearly better; the deployed variant was chosen for its lower benign rate-limit load, not for MCC. (Its MCC is 0.476 here and 0.486 at the label threshold.) Detectors trained only on benign windows trail. System-call and energy features raise MCC over network features alone, but the energy gain lies within the bootstrap interval and comes from a host-specific proxy, so its value is inconclusive. Periodic-request recall is a labelling artefact: 56\% of those windows contain no request, and the detector flags all of these but only 14\% of windows with a request. Benign windows shortly after an attack were not flagged more often (6\% within 30\,s vs 51\% for the rest), so the detector does not respond to residual post-attack state; it flags quiet windows generally.
+On the three test sessions, the detector labelled every scan, brute-force and flood window malicious and 59\% of periodic-request windows (Table~\ref{tab:det}). Validation and test MCC agree (0.505 and 0.486), but an episode-block bootstrap over the test sessions (48 episodes, 2{,}000 resamples) gives a 95\% interval of 0.26--0.69.
+
+\begin{table}[!t]
+\centering
+\caption{Detection on the Test Sessions (Label Threshold 0.15); FA/h: Benign Windows Labelled Malicious per Hour}
+\label{tab:det}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+Session & Prec. & Recall & F1 & FPR & MCC & FA/h\\
+\midrule
+S07 & 0.594 & 0.594 & 0.594 & 0.184 & 0.410 & 133\\
+S12 & 0.664 & 0.821 & 0.734 & 0.187 & 0.603 & 135\\
+S16 & 0.565 & 0.718 & 0.632 & 0.247 & 0.446 & 178\\
+Pooled & 0.609 & 0.711 & 0.656 & 0.206 & 0.486 & 148\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ At the response's operating points it is far more precise: at $r \ge 30$ precision is 0.82 at FPR 0.033, and at $r>70$ precision is 1.00 at FPR 0 (Table~\ref{tab:action}, Fig.~\ref{fig:risk}). Benign and periodic-request windows lie almost entirely below 50 and brute-force and flood windows near the top, while scan windows straddle the quarantine threshold, so whether a scan is quarantined depends on how many probes fall into one window. At a common validation FPR (Table~\ref{tab:base}), XGBoost alone, logistic regression and random forest match or exceed the hybrid, so no detector is clearly better; the deployed variant was chosen for its lower benign rate-limit load, not for MCC. (Its MCC is 0.476 here and 0.486 at the label threshold.) Detectors trained only on benign windows trail. System-call and energy features raise MCC over network features alone, but the energy gain lies within the bootstrap interval and comes from a host-specific proxy, so its value is inconclusive. Periodic-request recall is a labelling artefact: 56\% of those windows contain no request, and the detector flags all of these but only 14\% of windows with a request. Benign windows shortly after an attack were not flagged more often (6\% within 30\,s vs 51\% for the rest), so the detector does not respond to residual post-attack state; it flags quiet windows generally.
 
 \begin{figure}[!t]
 \centering
@@ -281,6 +303,8 @@ Hybrid, network + syscall (39) & 0.423 & 0.203 & 0.834\\
 \section{Discussion and Limitations}
 \label{sec:discussion}
 \textbf{Availability.} An attacker can trigger 70\,s to 3\,min of downtime, and repeated attacks a hold; IP-based source blocking avoids this but is evaded by an address change. Blocking the source by switch port first and reserving restoration for repeated attacks or evidence of compromise is a natural next step. Isolating through the grace period trades downtime for less exposure; which is preferable depends on whether exposure or downtime is costlier for the device. Restoration also discards legitimate changes since the baseline, and the hold rule caps repeated restorations.
+
+\textbf{Lessons for self-healing systems.} Three lessons generalise beyond our testbed. First, the recovery path must be tested as hard as the detector: all four faults we found were in containment and restoration, not detection, and two would have silently released or failed to isolate an attacked device. Second, the identity used by containment must survive the recovery it triggers; restoration changed the twin's switch port and the host's MAC, which broke a MAC-pinned rule. Third, the operational cost of a graded response is dominated by its mildest action: quarantine never fired on benign traffic, while rate-limiting fired 55 times per hour, so entry rules for mild actions deserve as much tuning as detection thresholds.
 
 \textbf{Threats to validity.} Removal was shown only for planted changes. All sessions were recorded on one host within 20\,h, which particularly affects the energy features. We used one firmware image, scripted attacks, synthetic benign traffic and no physical router; re-attacks used floods only, and the unseen attacks are variants of trained types. Weights and bands were set by design. The collector undercounts packets (35--39\% of \texttt{tcpdump} at 2{,}500\,packets/s, 2--3\% in a flood) and alerts lag under sustained floods. Live classes have 5--10 trials, and the post-escalation threshold and third-restoration hold were tested only by unit tests.
 
